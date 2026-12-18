@@ -1,0 +1,11 @@
+split,bump_type,n,n_failed,fail_rate
+dev,major,25,7,0.28
+dev,minor,76,19,0.25
+dev,patch,66,20,0.30303030303030304
+dev,grouped,214,98,0.45794392523364486
+dev,unparsed,6,3,0.5
+holdout,major,50,13,0.26
+holdout,minor,132,48,0.36363636363636365
+holdout,patch,182,48,0.26373626373626374
+holdout,grouped,35,2,0.05714285714285714
+holdout,unparsed,36,18,0.5

@@ -1,0 +1,188 @@
+{
+ "n_sample": 20,
+ "n_agree": 20,
+ "pass": true,
+ "pass_rule": ">=19/20 agreement (amendment v2)",
+ "results": [
+  {
+   "key": "actions/cache#1748",
+   "gql_failed": true,
+   "rest_failed": true,
+   "gql_n": 17,
+   "rest_n": 16,
+   "agree": true,
+   "html_url": "https://github.com/actions/cache/pull/1748"
+  },
+  {
+   "key": "actions/checkout#2471",
+   "gql_failed": true,
+   "rest_failed": true,
+   "gql_n": 12,
+   "rest_n": 12,
+   "agree": true,
+   "html_url": "https://github.com/actions/checkout/pull/2471"
+  },
+  {
+   "key": "actions/checkout#2565",
+   "gql_failed": false,
+   "rest_failed": false,
+   "gql_n": 12,
+   "rest_n": 12,
+   "agree": true,
+   "html_url": "https://github.com/actions/checkout/pull/2565"
+  },
+  {
+   "key": "actions/setup-node#1528",
+   "gql_failed": true,
+   "rest_failed": true,
+   "gql_n": 100,
+   "rest_n": 231,
+   "agree": true,
+   "html_url": "https://github.com/actions/setup-node/pull/1528"
+  },
+  {
+   "key": "actions/setup-node#1630",
+   "gql_failed": true,
+   "rest_failed": true,
+   "gql_n": 100,
+   "rest_n": 226,
+   "agree": true,
+   "html_url": "https://github.com/actions/setup-node/pull/1630"
+  },
+  {
+   "key": "google/guava#8306",
+   "gql_failed": false,
+   "rest_failed": false,
+   "gql_n": 14,
+   "rest_n": 14,
+   "agree": true,
+   "html_url": "https://github.com/google/guava/pull/8306"
+  },
+  {
+   "key": "microsoft/TypeScript#63529",
+   "gql_failed": false,
+   "rest_failed": false,
+   "gql_n": 22,
+   "rest_n": 22,
+   "agree": true,
+   "html_url": "https://github.com/microsoft/TypeScript/pull/63529"
+  },
+  {
+   "key": "microsoft/vscode#314591",
+   "gql_failed": false,
+   "rest_failed": false,
+   "gql_n": 26,
+   "rest_n": 26,
+   "agree": true,
+   "html_url": "https://github.com/microsoft/vscode/pull/314591"
+  },
+  {
+   "key": "microsoft/vscode#327991",
+   "gql_failed": false,
+   "rest_failed": false,
+   "gql_n": 30,
+   "rest_n": 30,
+   "agree": true,
+   "html_url": "https://github.com/microsoft/vscode/pull/327991"
+  },
+  {
+   "key": "microsoft/vscode#334116",
+   "gql_failed": true,
+   "rest_failed": true,
+   "gql_n": 31,
+   "rest_n": 32,
+   "agree": true,
+   "html_url": "https://github.com/microsoft/vscode/pull/334116"
+  },
+  {
+   "key": "microsoft/vscode#342732",
+   "gql_failed": true,
+   "rest_failed": true,
+   "gql_n": 50,
+   "rest_n": 51,
+   "agree": true,
+   "html_url": "https://github.com/microsoft/vscode/pull/342732"
+  },
+  {
+   "key": "microsoft/vscode#344645",
+   "gql_failed": false,
+   "rest_failed": false,
+   "gql_n": 52,
+   "rest_n": 53,
+   "agree": true,
+   "html_url": "https://github.com/microsoft/vscode/pull/344645"
+  },
+  {
+   "key": "microsoft/vscode#347270",
+   "gql_failed": true,
+   "rest_failed": true,
+   "gql_n": 53,
+   "rest_n": 54,
+   "agree": true,
+   "html_url": "https://github.com/microsoft/vscode/pull/347270"
+  },
+  {
+   "key": "psf/requests#7616",
+   "gql_failed": false,
+   "rest_failed": false,
+   "gql_n": 60,
+   "rest_n": 31,
+   "agree": true,
+   "html_url": "https://github.com/psf/requests/pull/7616"
+  },
+  {
+   "key": "pytest-dev/pytest#15131",
+   "gql_failed": false,
+   "rest_failed": false,
+   "gql_n": 35,
+   "rest_n": 33,
+   "agree": true,
+   "html_url": "https://github.com/pytest-dev/pytest/pull/15131"
+  },
+  {
+   "key": "webpack/webpack#20893",
+   "gql_failed": false,
+   "rest_failed": false,
+   "gql_n": 55,
+   "rest_n": 55,
+   "agree": true,
+   "html_url": "https://github.com/webpack/webpack/pull/20893"
+  },
+  {
+   "key": "webpack/webpack#21091",
+   "gql_failed": true,
+   "rest_failed": true,
+   "gql_n": 58,
+   "rest_n": 58,
+   "agree": true,
+   "html_url": "https://github.com/webpack/webpack/pull/21091"
+  },
+  {
+   "key": "webpack/webpack#21549",
+   "gql_failed": true,
+   "rest_failed": true,
+   "gql_n": 60,
+   "rest_n": 60,
+   "agree": true,
+   "html_url": "https://github.com/webpack/webpack/pull/21549"
+  },
+  {
+   "key": "webpack/webpack#22023",
+   "gql_failed": false,
+   "rest_failed": false,
+   "gql_n": 61,
+   "rest_n": 61,
+   "agree": true,
+   "html_url": "https://github.com/webpack/webpack/pull/22023"
+  },
+  {
+   "key": "webpack/webpack#22040",
+   "gql_failed": false,
+   "rest_failed": false,
+   "gql_n": 61,
+   "rest_n": 61,
+   "agree": true,
+   "html_url": "https://github.com/webpack/webpack/pull/22040"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+check_name,n_prs_with_this_failure
+lint,51
+Basic validation / build (ubuntu-latest),34
+Basic validation / build (windows-latest),34
+Basic validation / build (macos-latest),34
+Dependencies Check,33
+Compile & Hygiene,30
+basic,28
+types-coverage,26
+(beyond-first-100-contexts-rollup-FAILURE),18
+unit,18
+macOS / Electron,15
+macOS / Browser,14
+benchmark (3/4),14
+Check dist/ / check-dist,13
+runtimes (bun),13
+code-size,13
+Linux / Browser,12
+Linux / Electron,10
+Windows / Electron,10
+benchmark-memory (3/4),10

@@ -1,0 +1,16 @@
+repo,ecosystem,split,n_prs_long,n_prs_primary,major_n,major_fail,patch_n,patch_fail,rr,rr_lo,rr_hi
+actions/cache,github-actions,dev,40,5,0,0,1,1,,,
+actions/checkout,github-actions,holdout,96,38,12,5,4,0,4.230769230769231,0.2828840849242973,63.2747094585181
+actions/setup-node,github-actions,dev,129,42,9,6,9,5,1.2,0.5697376016288889,2.527479309568154
+actions/setup-python,github-actions,holdout,167,36,5,5,9,8,1.125,0.8929712112291469,1.4173189281857215
+apache/commons-io,maven,dev,209,9,1,0,5,0,3.0,0.08376198391492572,107.4473117678421
+apache/commons-lang,maven,holdout,181,1,1,0,0,0,,,
+eslint/eslint,npm,holdout,28,20,5,0,13,1,0.7777777777777778,0.03667361505060224,16.49519063692643
+google/guava,maven,dev,113,21,1,0,1,1,0.3333333333333333,0.026544971877083694,4.1857686504853095
+microsoft/TypeScript,npm,dev,141,41,0,0,8,2,,,
+microsoft/vscode,npm,holdout,530,315,27,3,156,39,0.4444444444444444,0.14780267170818664,1.336449888994732
+pallets/click,pip,holdout,13,0,0,0,0,0,,,
+pallets/flask,pip,dev,22,0,0,0,0,0,,,
+psf/requests,pip,holdout,63,25,0,0,0,0,,,
+pytest-dev/pytest,pip,dev,222,59,9,0,20,0,2.1,0.044825473515419774,98.38155972815272
+webpack/webpack,npm,dev,826,210,5,1,22,11,0.4,0.06597692400693794,2.425090323749784

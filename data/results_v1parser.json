@@ -1,0 +1,3448 @@
+{
+ "frozen_csv": "data/frozen_prs.csv",
+ "frozen_csv_sha256": "b928315066133f5dd9d636aa63a3e75ab20fccf137056f5ceb881375aaefe8b0",
+ "primary_window": [
+  "2026-04-01",
+  "2026-11-30"
+ ],
+ "n_prs_total_long": 2780,
+ "n_prs_primary_window": 822,
+ "n_single_parseable_long": 1096,
+ "n_single_primary": 216,
+ "n_primary_ci_observed_single": 216,
+ "n_grouped_primary": 249,
+ "n_unparsed_primary": 357,
+ "n_grouped_long": 808,
+ "n_unparsed_long": 876,
+ "ci_observed_share_single_primary": 1.0,
+ "n_rest_rechecked": 21,
+ "by_bump_primary": {
+  "major": {
+   "n_prs": 33,
+   "n_ci_observed": 33,
+   "n_ci_failed": 16,
+   "fail_rate": 0.48484848484848486,
+   "wilson95": [
+    0.3250404199632815,
+    0.6478162466735632
+   ],
+   "merged_rate": 0.3939393939393939,
+   "closed_unmerged_rate": 0.0,
+   "median_hours_to_merge": 3.792777777777778
+  },
+  "minor": {
+   "n_prs": 93,
+   "n_ci_observed": 93,
+   "n_ci_failed": 38,
+   "fail_rate": 0.40860215053763443,
+   "wilson95": [
+    0.3142549487706202,
+    0.5102004012790123
+   ],
+   "merged_rate": 0.3655913978494624,
+   "closed_unmerged_rate": 0.0,
+   "median_hours_to_merge": 64.11319444444445
+  },
+  "patch": {
+   "n_prs": 90,
+   "n_ci_observed": 90,
+   "n_ci_failed": 27,
+   "fail_rate": 0.3,
+   "wilson95": [
+    0.21510914439155987,
+    0.4012651060819124
+   ],
+   "merged_rate": 0.6777777777777778,
+   "closed_unmerged_rate": 0.0,
+   "median_hours_to_merge": 15.624722222222223
+  },
+  "grouped": {
+   "n_prs": 249,
+   "n_ci_observed": 249,
+   "n_ci_failed": 100,
+   "fail_rate": 0.40160642570281124,
+   "wilson95": [
+    0.3426576951392021,
+    0.4635449734547784
+   ],
+   "merged_rate": 0.606425702811245,
+   "closed_unmerged_rate": 0.0,
+   "median_hours_to_merge": 2.8544444444444443
+  },
+  "unparsed": {
+   "n_prs": 357,
+   "n_ci_observed": 357,
+   "n_ci_failed": 95,
+   "fail_rate": 0.2661064425770308,
+   "wilson95": [
+    0.22293172420152152,
+    0.314261145714967
+   ],
+   "merged_rate": 0.5882352941176471,
+   "closed_unmerged_rate": 0.0,
+   "median_hours_to_merge": 8.724722222222223
+  }
+ },
+ "by_bump_long": {
+  "major": {
+   "n_prs": 281,
+   "n_ci_observed": 36,
+   "n_ci_failed": 18,
+   "fail_rate": 0.5,
+   "wilson95": [
+    0.3447432529897015,
+    0.6552567470102986
+   ],
+   "merged_rate": 0.36298932384341637,
+   "closed_unmerged_rate": 0.0,
+   "median_hours_to_merge": 4.775833333333333
+  },
+  "minor": {
+   "n_prs": 323,
+   "n_ci_observed": 112,
+   "n_ci_failed": 48,
+   "fail_rate": 0.42857142857142855,
+   "wilson95": [
+    0.34079156919600984,
+    0.5210886233143815
+   ],
+   "merged_rate": 0.6470588235294118,
+   "closed_unmerged_rate": 0.0,
+   "median_hours_to_merge": 2.3694444444444445
+  },
+  "patch": {
+   "n_prs": 492,
+   "n_ci_observed": 110,
+   "n_ci_failed": 32,
+   "fail_rate": 0.2909090909090909,
+   "wilson95": [
+    0.21423583286042736,
+    0.3816934493884516
+   ],
+   "merged_rate": 0.790650406504065,
+   "closed_unmerged_rate": 0.0,
+   "median_hours_to_merge": 1.583888888888889
+  },
+  "grouped": {
+   "n_prs": 808,
+   "n_ci_observed": 263,
+   "n_ci_failed": 105,
+   "fail_rate": 0.39923954372623577,
+   "wilson95": [
+    0.3419112331348061,
+    0.45946895635225204
+   ],
+   "merged_rate": 0.41707920792079206,
+   "closed_unmerged_rate": 0.0,
+   "median_hours_to_merge": 8.3
+  },
+  "unparsed": {
+   "n_prs": 876,
+   "n_ci_observed": 386,
+   "n_ci_failed": 105,
+   "fail_rate": 0.27202072538860106,
+   "wilson95": [
+    0.23003634173681808,
+    0.3184980791401807
+   ],
+   "merged_rate": 0.615296803652968,
+   "closed_unmerged_rate": 0.0,
+   "median_hours_to_merge": 8.76361111111111
+  }
+ },
+ "major_vs_patch_pooled": {
+  "rr": 1.6161616161616164,
+  "lo": 1.007560750209159,
+  "hi": 2.592378046695356,
+  "p_fisher": 0.08667537256464586,
+  "a_fail": 16,
+  "n1": 33,
+  "c_fail": 27,
+  "n0": 90
+ },
+ "major_vs_patch_dev": {
+  "rr": 1.909090909090909,
+  "lo": 0.80377405231149,
+  "hi": 4.534393824598277,
+  "p_fisher": 0.24988095282383935,
+  "a_fail": 6,
+  "n1": 11,
+  "c_fail": 6,
+  "n0": 21
+ },
+ "major_vs_patch_holdout": {
+  "rr": 1.4935064935064934,
+  "lo": 0.835932694906609,
+  "hi": 2.66835076524344,
+  "p_fisher": 0.20783416370867405,
+  "a_fail": 10,
+  "n1": 22,
+  "c_fail": 21,
+  "n0": 69
+ },
+ "minor_vs_patch_pooled": {
+  "rr": 1.3620071684587816,
+  "lo": 0.9136910694274415,
+  "hi": 2.030296222656057,
+  "p_fisher": 0.16420490068721696,
+  "a_fail": 38,
+  "n1": 93,
+  "c_fail": 27,
+  "n0": 90
+ },
+ "major_vs_patch_0xadj": {
+  "rr": 1.4634146341463414,
+  "lo": 0.9161851110328488,
+  "hi": 2.3374996664368255,
+  "p_fisher": 0.16445908252757083,
+  "a_fail": 18,
+  "n1": 41,
+  "c_fail": 27,
+  "n0": 90
+ },
+ "grouped_vs_patch": {
+  "rr": 1.3386880856760375,
+  "lo": 0.9432491934904721,
+  "hi": 1.8999070479979967,
+  "p_fisher": 0.09913588188172587,
+  "a_fail": 100,
+  "n1": 249,
+  "c_fail": 27,
+  "n0": 90
+ },
+ "orig_window_apr_jun_major_vs_patch": {
+  "rr": 1.6153846153846154,
+  "lo": 0.7569053774987837,
+  "hi": 3.4475477823190586,
+  "p_fisher": 0.2431217369144219,
+  "a_fail": 7,
+  "n1": 19,
+  "c_fail": 13,
+  "n0": 57
+ },
+ "cmh_rr_by_repo": 1.19927499748263,
+ "by_ecosystem_major_vs_patch": {
+  "github-actions": {
+   "rr": 1.118881118881119,
+   "lo": 0.6789797940630505,
+   "hi": 1.8437882380818136,
+   "p_fisher": 0.7657182030693457,
+   "a_fail": 16,
+   "n1": 26,
+   "c_fail": 11,
+   "n0": 20
+  },
+  "maven": {
+   "rr": 0.5833333333333334,
+   "lo": 0.030365237281015894,
+   "hi": 11.206162317411458,
+   "p_fisher": 1.0,
+   "a_fail": 0,
+   "n1": 3,
+   "c_fail": 1,
+   "n0": 6
+  },
+  "npm": {
+   "rr": 0.41935483870967744,
+   "lo": 0.029180596731159855,
+   "hi": 6.026555329536252,
+   "p_fisher": 0.5685210312075994,
+   "a_fail": 0,
+   "n1": 4,
+   "c_fail": 15,
+   "n0": 64
+  },
+  "pip": {
+   "rr": null,
+   "lo": null,
+   "hi": null,
+   "p_fisher": null,
+   "a_fail": 0,
+   "n1": 0,
+   "c_fail": 0,
+   "n0": 0
+  }
+ },
+ "per_repo": {
+  "actions/cache": {
+   "ecosystem": "github-actions",
+   "split": "dev",
+   "n_prs_long": 40,
+   "n_prs_primary": 5,
+   "by_bump_primary": {
+    "major": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "minor": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "patch": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "grouped": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "unparsed": {
+     "n_prs": 5,
+     "n_ci_observed": 5,
+     "n_ci_failed": 5,
+     "fail_rate": 1.0,
+     "wilson95": [
+      0.5655175313406071,
+      1.0
+     ],
+     "merged_rate": 0.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": null
+    }
+   },
+   "by_bump_long": {
+    "major": {
+     "n_prs": 9,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": 0.4444444444444444,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 0.17722222222222223
+    },
+    "minor": {
+     "n_prs": 1,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": 0.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": null
+    },
+    "patch": {
+     "n_prs": 1,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": 1.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 0.115
+    },
+    "grouped": {
+     "n_prs": 2,
+     "n_ci_observed": 1,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.7934506882081973
+     ],
+     "merged_rate": 0.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": null
+    },
+    "unparsed": {
+     "n_prs": 27,
+     "n_ci_observed": 12,
+     "n_ci_failed": 10,
+     "fail_rate": 0.8333333333333334,
+     "wilson95": [
+      0.5519691353881888,
+      0.9530348582430792
+     ],
+     "merged_rate": 0.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": null
+    }
+   },
+   "major_vs_patch": {
+    "rr": null,
+    "lo": null,
+    "hi": null,
+    "p_fisher": null,
+    "a_fail": 0,
+    "n1": 0,
+    "c_fail": 0,
+    "n0": 0
+   }
+  },
+  "actions/checkout": {
+   "ecosystem": "github-actions",
+   "split": "holdout",
+   "n_prs_long": 96,
+   "n_prs_primary": 38,
+   "by_bump_primary": {
+    "major": {
+     "n_prs": 12,
+     "n_ci_observed": 12,
+     "n_ci_failed": 5,
+     "fail_rate": 0.4166666666666667,
+     "wilson95": [
+      0.1932603124346072,
+      0.6804886891575758
+     ],
+     "merged_rate": 0.5,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 0.49236111111111114
+    },
+    "minor": {
+     "n_prs": 7,
+     "n_ci_observed": 7,
+     "n_ci_failed": 1,
+     "fail_rate": 0.14285714285714285,
+     "wilson95": [
+      0.025679624057823897,
+      0.5131278321392249
+     ],
+     "merged_rate": 0.2857142857142857,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 0.13222222222222224
+    },
+    "patch": {
+     "n_prs": 4,
+     "n_ci_observed": 4,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.4898908403969213
+     ],
+     "merged_rate": 0.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": null
+    },
+    "grouped": {
+     "n_prs": 11,
+     "n_ci_observed": 11,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.25883296999442634
+     ],
+     "merged_rate": 0.2727272727272727,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 2.874722222222222
+    },
+    "unparsed": {
+     "n_prs": 4,
+     "n_ci_observed": 4,
+     "n_ci_failed": 1,
+     "fail_rate": 0.25,
+     "wilson95": [
+      0.04558726029536886,
+      0.6993581599030918
+     ],
+     "merged_rate": 0.5,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 184.3075
+    }
+   },
+   "by_bump_long": {
+    "major": {
+     "n_prs": 26,
+     "n_ci_observed": 12,
+     "n_ci_failed": 5,
+     "fail_rate": 0.4166666666666667,
+     "wilson95": [
+      0.1932603124346072,
+      0.6804886891575758
+     ],
+     "merged_rate": 0.4230769230769231,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 23.516111111111112
+    },
+    "minor": {
+     "n_prs": 10,
+     "n_ci_observed": 7,
+     "n_ci_failed": 1,
+     "fail_rate": 0.14285714285714285,
+     "wilson95": [
+      0.025679624057823897,
+      0.5131278321392249
+     ],
+     "merged_rate": 0.3,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 0.13305555555555557
+    },
+    "patch": {
+     "n_prs": 6,
+     "n_ci_observed": 4,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.4898908403969213
+     ],
+     "merged_rate": 0.3333333333333333,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 1605.1958333333332
+    },
+    "grouped": {
+     "n_prs": 49,
+     "n_ci_observed": 11,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.25883296999442634
+     ],
+     "merged_rate": 0.14285714285714285,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 2.874722222222222
+    },
+    "unparsed": {
+     "n_prs": 5,
+     "n_ci_observed": 4,
+     "n_ci_failed": 1,
+     "fail_rate": 0.25,
+     "wilson95": [
+      0.04558726029536886,
+      0.6993581599030918
+     ],
+     "merged_rate": 0.4,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 184.3075
+    }
+   },
+   "major_vs_patch": {
+    "rr": 4.230769230769231,
+    "lo": 0.2828840849242973,
+    "hi": 63.2747094585181,
+    "p_fisher": 0.24450549450549422,
+    "a_fail": 5,
+    "n1": 12,
+    "c_fail": 0,
+    "n0": 4
+   }
+  },
+  "actions/setup-node": {
+   "ecosystem": "github-actions",
+   "split": "dev",
+   "n_prs_long": 129,
+   "n_prs_primary": 42,
+   "by_bump_primary": {
+    "major": {
+     "n_prs": 9,
+     "n_ci_observed": 9,
+     "n_ci_failed": 6,
+     "fail_rate": 0.6666666666666666,
+     "wilson95": [
+      0.35420213352505864,
+      0.8794161825659264
+     ],
+     "merged_rate": 0.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": null
+    },
+    "minor": {
+     "n_prs": 20,
+     "n_ci_observed": 20,
+     "n_ci_failed": 8,
+     "fail_rate": 0.4,
+     "wilson95": [
+      0.21880653127178018,
+      0.6134185007652458
+     ],
+     "merged_rate": 0.45,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 235.6822222222222
+    },
+    "patch": {
+     "n_prs": 7,
+     "n_ci_observed": 7,
+     "n_ci_failed": 3,
+     "fail_rate": 0.42857142857142855,
+     "wilson95": [
+      0.15821985399244537,
+      0.7495416372469643
+     ],
+     "merged_rate": 0.42857142857142855,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 370.36611111111114
+    },
+    "grouped": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "unparsed": {
+     "n_prs": 6,
+     "n_ci_observed": 6,
+     "n_ci_failed": 6,
+     "fail_rate": 1.0,
+     "wilson95": [
+      0.6096657083436265,
+      1.0
+     ],
+     "merged_rate": 0.3333333333333333,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 1114.0854166666666
+    }
+   },
+   "by_bump_long": {
+    "major": {
+     "n_prs": 61,
+     "n_ci_observed": 11,
+     "n_ci_failed": 8,
+     "fail_rate": 0.7272727272727273,
+     "wilson95": [
+      0.4343546966810743,
+      0.9025394078669138
+     ],
+     "merged_rate": 0.08196721311475409,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 390.4008333333333
+    },
+    "minor": {
+     "n_prs": 34,
+     "n_ci_observed": 24,
+     "n_ci_failed": 12,
+     "fail_rate": 0.5,
+     "wilson95": [
+      0.3142742569328851,
+      0.6857257430671149
+     ],
+     "merged_rate": 0.4411764705882353,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 586.4752777777778
+    },
+    "patch": {
+     "n_prs": 23,
+     "n_ci_observed": 9,
+     "n_ci_failed": 5,
+     "fail_rate": 0.5555555555555556,
+     "wilson95": [
+      0.26665129180087416,
+      0.8112214802294544
+     ],
+     "merged_rate": 0.5217391304347826,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 319.77958333333333
+    },
+    "grouped": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "unparsed": {
+     "n_prs": 11,
+     "n_ci_observed": 6,
+     "n_ci_failed": 6,
+     "fail_rate": 1.0,
+     "wilson95": [
+      0.6096657083436265,
+      1.0
+     ],
+     "merged_rate": 0.2727272727272727,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 1480.6013888888888
+    }
+   },
+   "major_vs_patch": {
+    "rr": 1.5555555555555556,
+    "lo": 0.5884045827665368,
+    "hi": 4.1123967373650565,
+    "p_fisher": 0.614510489510487,
+    "a_fail": 6,
+    "n1": 9,
+    "c_fail": 3,
+    "n0": 7
+   }
+  },
+  "actions/setup-python": {
+   "ecosystem": "github-actions",
+   "split": "holdout",
+   "n_prs_long": 167,
+   "n_prs_primary": 36,
+   "by_bump_primary": {
+    "major": {
+     "n_prs": 5,
+     "n_ci_observed": 5,
+     "n_ci_failed": 5,
+     "fail_rate": 1.0,
+     "wilson95": [
+      0.5655175313406071,
+      1.0
+     ],
+     "merged_rate": 0.4,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 474.3563888888889
+    },
+    "minor": {
+     "n_prs": 22,
+     "n_ci_observed": 22,
+     "n_ci_failed": 17,
+     "fail_rate": 0.7727272727272727,
+     "wilson95": [
+      0.5656004665183513,
+      0.898769600787933
+     ],
+     "merged_rate": 0.36363636363636365,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 426.3961111111111
+    },
+    "patch": {
+     "n_prs": 9,
+     "n_ci_observed": 9,
+     "n_ci_failed": 8,
+     "fail_rate": 0.8888888888888888,
+     "wilson95": [
+      0.565000291629209,
+      0.9801091125830901
+     ],
+     "merged_rate": 0.6666666666666666,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 458.3490277777778
+    },
+    "grouped": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "unparsed": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    }
+   },
+   "by_bump_long": {
+    "major": {
+     "n_prs": 85,
+     "n_ci_observed": 5,
+     "n_ci_failed": 5,
+     "fail_rate": 1.0,
+     "wilson95": [
+      0.5655175313406071,
+      1.0
+     ],
+     "merged_rate": 0.07058823529411765,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 878.2630555555555
+    },
+    "minor": {
+     "n_prs": 52,
+     "n_ci_observed": 29,
+     "n_ci_failed": 23,
+     "fail_rate": 0.7931034482758621,
+     "wilson95": [
+      0.6160990944322833,
+      0.9015392985954367
+     ],
+     "merged_rate": 0.34615384615384615,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 573.0611111111111
+    },
+    "patch": {
+     "n_prs": 28,
+     "n_ci_observed": 12,
+     "n_ci_failed": 10,
+     "fail_rate": 0.8333333333333334,
+     "wilson95": [
+      0.5519691353881888,
+      0.9530348582430792
+     ],
+     "merged_rate": 0.5357142857142857,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 332.19055555555553
+    },
+    "grouped": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "unparsed": {
+     "n_prs": 2,
+     "n_ci_observed": 1,
+     "n_ci_failed": 1,
+     "fail_rate": 1.0,
+     "wilson95": [
+      0.2065493117918027,
+      1.0
+     ],
+     "merged_rate": 0.5,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 22.88361111111111
+    }
+   },
+   "major_vs_patch": {
+    "rr": 1.125,
+    "lo": 0.8929712112291469,
+    "hi": 1.4173189281857215,
+    "p_fisher": 0.9999999999999958,
+    "a_fail": 5,
+    "n1": 5,
+    "c_fail": 8,
+    "n0": 9
+   }
+  },
+  "apache/commons-io": {
+   "ecosystem": "maven",
+   "split": "dev",
+   "n_prs_long": 209,
+   "n_prs_primary": 9,
+   "by_bump_primary": {
+    "major": {
+     "n_prs": 1,
+     "n_ci_observed": 1,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.7934506882081973
+     ],
+     "merged_rate": 1.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 0.5325
+    },
+    "minor": {
+     "n_prs": 3,
+     "n_ci_observed": 3,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.5614970356393196
+     ],
+     "merged_rate": 0.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": null
+    },
+    "patch": {
+     "n_prs": 5,
+     "n_ci_observed": 5,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.43448246865939283
+     ],
+     "merged_rate": 1.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 1.2308333333333332
+    },
+    "grouped": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "unparsed": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    }
+   },
+   "by_bump_long": {
+    "major": {
+     "n_prs": 30,
+     "n_ci_observed": 1,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.7934506882081973
+     ],
+     "merged_rate": 0.7333333333333333,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 1.0584722222222223
+    },
+    "minor": {
+     "n_prs": 53,
+     "n_ci_observed": 3,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.5614970356393196
+     ],
+     "merged_rate": 0.9245283018867925,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 0.9519444444444445
+    },
+    "patch": {
+     "n_prs": 126,
+     "n_ci_observed": 5,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.43448246865939283
+     ],
+     "merged_rate": 1.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 0.8193055555555555
+    },
+    "grouped": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "unparsed": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    }
+   },
+   "major_vs_patch": {
+    "rr": 3.0,
+    "lo": 0.08376198391492572,
+    "hi": 107.4473117678421,
+    "p_fisher": 1.0,
+    "a_fail": 0,
+    "n1": 1,
+    "c_fail": 0,
+    "n0": 5
+   }
+  },
+  "apache/commons-lang": {
+   "ecosystem": "maven",
+   "split": "holdout",
+   "n_prs_long": 181,
+   "n_prs_primary": 1,
+   "by_bump_primary": {
+    "major": {
+     "n_prs": 1,
+     "n_ci_observed": 1,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.7934506882081973
+     ],
+     "merged_rate": 0.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": null
+    },
+    "minor": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "patch": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "grouped": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "unparsed": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    }
+   },
+   "by_bump_long": {
+    "major": {
+     "n_prs": 33,
+     "n_ci_observed": 1,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.7934506882081973
+     ],
+     "merged_rate": 0.6666666666666666,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 0.7641666666666667
+    },
+    "minor": {
+     "n_prs": 47,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": 1.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 0.4625
+    },
+    "patch": {
+     "n_prs": 101,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": 1.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 0.5322222222222223
+    },
+    "grouped": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "unparsed": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    }
+   },
+   "major_vs_patch": {
+    "rr": null,
+    "lo": null,
+    "hi": null,
+    "p_fisher": null,
+    "a_fail": 0,
+    "n1": 1,
+    "c_fail": 0,
+    "n0": 0
+   }
+  },
+  "eslint/eslint": {
+   "ecosystem": "npm",
+   "split": "holdout",
+   "n_prs_long": 28,
+   "n_prs_primary": 20,
+   "by_bump_primary": {
+    "major": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "minor": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "patch": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "grouped": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "unparsed": {
+     "n_prs": 20,
+     "n_ci_observed": 20,
+     "n_ci_failed": 1,
+     "fail_rate": 0.05,
+     "wilson95": [
+      0.008881448702335523,
+      0.23613119546428119
+     ],
+     "merged_rate": 0.95,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 11.561666666666667
+    }
+   },
+   "by_bump_long": {
+    "major": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "minor": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "patch": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "grouped": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "unparsed": {
+     "n_prs": 28,
+     "n_ci_observed": 21,
+     "n_ci_failed": 1,
+     "fail_rate": 0.047619047619047616,
+     "wilson95": [
+      0.00845598771610133,
+      0.22669360270083821
+     ],
+     "merged_rate": 0.9285714285714286,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 10.849444444444444
+    }
+   },
+   "major_vs_patch": {
+    "rr": null,
+    "lo": null,
+    "hi": null,
+    "p_fisher": null,
+    "a_fail": 0,
+    "n1": 0,
+    "c_fail": 0,
+    "n0": 0
+   }
+  },
+  "google/guava": {
+   "ecosystem": "maven",
+   "split": "dev",
+   "n_prs_long": 113,
+   "n_prs_primary": 21,
+   "by_bump_primary": {
+    "major": {
+     "n_prs": 1,
+     "n_ci_observed": 1,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.7934506882081973
+     ],
+     "merged_rate": 0.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": null
+    },
+    "minor": {
+     "n_prs": 2,
+     "n_ci_observed": 2,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.6576197760453506
+     ],
+     "merged_rate": 0.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": null
+    },
+    "patch": {
+     "n_prs": 1,
+     "n_ci_observed": 1,
+     "n_ci_failed": 1,
+     "fail_rate": 1.0,
+     "wilson95": [
+      0.2065493117918027,
+      1.0
+     ],
+     "merged_rate": 0.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": null
+    },
+    "grouped": {
+     "n_prs": 17,
+     "n_ci_observed": 17,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.18431813738065556
+     ],
+     "merged_rate": 0.35294117647058826,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 0.1498611111111111
+    },
+    "unparsed": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    }
+   },
+   "by_bump_long": {
+    "major": {
+     "n_prs": 3,
+     "n_ci_observed": 1,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.7934506882081973
+     ],
+     "merged_rate": 0.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": null
+    },
+    "minor": {
+     "n_prs": 11,
+     "n_ci_observed": 2,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.6576197760453506
+     ],
+     "merged_rate": 0.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": null
+    },
+    "patch": {
+     "n_prs": 37,
+     "n_ci_observed": 1,
+     "n_ci_failed": 1,
+     "fail_rate": 1.0,
+     "wilson95": [
+      0.2065493117918027,
+      1.0
+     ],
+     "merged_rate": 0.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": null
+    },
+    "grouped": {
+     "n_prs": 62,
+     "n_ci_observed": 17,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.18431813738065556
+     ],
+     "merged_rate": 0.12903225806451613,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 0.1913888888888889
+    },
+    "unparsed": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    }
+   },
+   "major_vs_patch": {
+    "rr": 0.3333333333333333,
+    "lo": 0.026544971877083694,
+    "hi": 4.1857686504853095,
+    "p_fisher": 1.0,
+    "a_fail": 0,
+    "n1": 1,
+    "c_fail": 1,
+    "n0": 1
+   }
+  },
+  "microsoft/TypeScript": {
+   "ecosystem": "npm",
+   "split": "dev",
+   "n_prs_long": 141,
+   "n_prs_primary": 41,
+   "by_bump_primary": {
+    "major": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "minor": {
+     "n_prs": 9,
+     "n_ci_observed": 9,
+     "n_ci_failed": 2,
+     "fail_rate": 0.2222222222222222,
+     "wilson95": [
+      0.06322510654056959,
+      0.5474110333077882
+     ],
+     "merged_rate": 0.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": null
+    },
+    "patch": {
+     "n_prs": 8,
+     "n_ci_observed": 8,
+     "n_ci_failed": 2,
+     "fail_rate": 0.25,
+     "wilson95": [
+      0.07147921209795555,
+      0.5907245720727483
+     ],
+     "merged_rate": 0.5,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 27.08625
+    },
+    "grouped": {
+     "n_prs": 23,
+     "n_ci_observed": 23,
+     "n_ci_failed": 3,
+     "fail_rate": 0.13043478260869565,
+     "wilson95": [
+      0.04537659058182972,
+      0.32127482448539857
+     ],
+     "merged_rate": 0.43478260869565216,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 18.48763888888889
+    },
+    "unparsed": {
+     "n_prs": 1,
+     "n_ci_observed": 1,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.7934506882081973
+     ],
+     "merged_rate": 0.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": null
+    }
+   },
+   "by_bump_long": {
+    "major": {
+     "n_prs": 1,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": 0.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": null
+    },
+    "minor": {
+     "n_prs": 15,
+     "n_ci_observed": 12,
+     "n_ci_failed": 2,
+     "fail_rate": 0.16666666666666666,
+     "wilson95": [
+      0.04696514175692082,
+      0.4480308646118111
+     ],
+     "merged_rate": 0.06666666666666667,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 6.2475
+    },
+    "patch": {
+     "n_prs": 14,
+     "n_ci_observed": 8,
+     "n_ci_failed": 2,
+     "fail_rate": 0.25,
+     "wilson95": [
+      0.07147921209795555,
+      0.5907245720727483
+     ],
+     "merged_rate": 0.2857142857142857,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 27.08625
+    },
+    "grouped": {
+     "n_prs": 110,
+     "n_ci_observed": 26,
+     "n_ci_failed": 3,
+     "fail_rate": 0.11538461538461539,
+     "wilson95": [
+      0.040032445923591814,
+      0.28975903379070655
+     ],
+     "merged_rate": 0.6454545454545455,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 17.69611111111111
+    },
+    "unparsed": {
+     "n_prs": 1,
+     "n_ci_observed": 1,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.7934506882081973
+     ],
+     "merged_rate": 0.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": null
+    }
+   },
+   "major_vs_patch": {
+    "rr": null,
+    "lo": null,
+    "hi": null,
+    "p_fisher": null,
+    "a_fail": 0,
+    "n1": 0,
+    "c_fail": 2,
+    "n0": 8
+   }
+  },
+  "microsoft/vscode": {
+   "ecosystem": "npm",
+   "split": "holdout",
+   "n_prs_long": 530,
+   "n_prs_primary": 315,
+   "by_bump_primary": {
+    "major": {
+     "n_prs": 4,
+     "n_ci_observed": 4,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.4898908403969213
+     ],
+     "merged_rate": 1.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 9.01625
+    },
+    "minor": {
+     "n_prs": 29,
+     "n_ci_observed": 29,
+     "n_ci_failed": 10,
+     "fail_rate": 0.3448275862068966,
+     "wilson95": [
+      0.19940718436625743,
+      0.5265489605014202
+     ],
+     "merged_rate": 0.4827586206896552,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 13.493194444444445
+    },
+    "patch": {
+     "n_prs": 56,
+     "n_ci_observed": 56,
+     "n_ci_failed": 13,
+     "fail_rate": 0.23214285714285715,
+     "wilson95": [
+      0.14099379052604782,
+      0.35768153322384194
+     ],
+     "merged_rate": 0.7678571428571429,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 14.991111111111111
+    },
+    "grouped": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "unparsed": {
+     "n_prs": 226,
+     "n_ci_observed": 226,
+     "n_ci_failed": 66,
+     "fail_rate": 0.2920353982300885,
+     "wilson95": [
+      0.2366247776589638,
+      0.35439765816473456
+     ],
+     "merged_rate": 0.46017699115044247,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 24.646388888888886
+    }
+   },
+   "by_bump_long": {
+    "major": {
+     "n_prs": 24,
+     "n_ci_observed": 5,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.43448246865939283
+     ],
+     "merged_rate": 0.9583333333333334,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 12.767777777777777
+    },
+    "minor": {
+     "n_prs": 70,
+     "n_ci_observed": 31,
+     "n_ci_failed": 10,
+     "fail_rate": 0.3225806451612903,
+     "wilson95": [
+      0.18569426482301724,
+      0.49858990830886185
+     ],
+     "merged_rate": 0.7428571428571429,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 23.62527777777778
+    },
+    "patch": {
+     "n_prs": 156,
+     "n_ci_observed": 71,
+     "n_ci_failed": 14,
+     "fail_rate": 0.19718309859154928,
+     "wilson95": [
+      0.12125532254039913,
+      0.3041968179877388
+     ],
+     "merged_rate": 0.8205128205128205,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 15.997222222222222
+    },
+    "grouped": {
+     "n_prs": 4,
+     "n_ci_observed": 1,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.7934506882081973
+     ],
+     "merged_rate": 0.25,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 30.686666666666667
+    },
+    "unparsed": {
+     "n_prs": 276,
+     "n_ci_observed": 239,
+     "n_ci_failed": 70,
+     "fail_rate": 0.2928870292887029,
+     "wilson95": [
+      0.23883205131558272,
+      0.3534945618744967
+     ],
+     "merged_rate": 0.5,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 24.837083333333332
+    }
+   },
+   "major_vs_patch": {
+    "rr": 0.4222222222222223,
+    "lo": 0.02922403999624218,
+    "hi": 6.10016975617317,
+    "p_fisher": 0.5677197083884296,
+    "a_fail": 0,
+    "n1": 4,
+    "c_fail": 13,
+    "n0": 56
+   }
+  },
+  "pallets/click": {
+   "ecosystem": "pip",
+   "split": "holdout",
+   "n_prs_long": 13,
+   "n_prs_primary": 0,
+   "by_bump_primary": {
+    "major": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "minor": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "patch": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "grouped": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "unparsed": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    }
+   },
+   "by_bump_long": {
+    "major": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "minor": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "patch": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "grouped": {
+     "n_prs": 13,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": 0.6153846153846154,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 10.487222222222222
+    },
+    "unparsed": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    }
+   },
+   "major_vs_patch": {
+    "rr": null,
+    "lo": null,
+    "hi": null,
+    "p_fisher": null,
+    "a_fail": 0,
+    "n1": 0,
+    "c_fail": 0,
+    "n0": 0
+   }
+  },
+  "pallets/flask": {
+   "ecosystem": "pip",
+   "split": "dev",
+   "n_prs_long": 22,
+   "n_prs_primary": 0,
+   "by_bump_primary": {
+    "major": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "minor": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "patch": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "grouped": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "unparsed": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    }
+   },
+   "by_bump_long": {
+    "major": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "minor": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "patch": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "grouped": {
+     "n_prs": 22,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": 0.5909090909090909,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 0.3358333333333333
+    },
+    "unparsed": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    }
+   },
+   "major_vs_patch": {
+    "rr": null,
+    "lo": null,
+    "hi": null,
+    "p_fisher": null,
+    "a_fail": 0,
+    "n1": 0,
+    "c_fail": 0,
+    "n0": 0
+   }
+  },
+  "psf/requests": {
+   "ecosystem": "pip",
+   "split": "holdout",
+   "n_prs_long": 63,
+   "n_prs_primary": 25,
+   "by_bump_primary": {
+    "major": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "minor": {
+     "n_prs": 1,
+     "n_ci_observed": 1,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.7934506882081973
+     ],
+     "merged_rate": 1.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 0.21583333333333332
+    },
+    "patch": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "grouped": {
+     "n_prs": 24,
+     "n_ci_observed": 24,
+     "n_ci_failed": 2,
+     "fail_rate": 0.08333333333333333,
+     "wilson95": [
+      0.023158815087796644,
+      0.2584880237049766
+     ],
+     "merged_rate": 0.9583333333333334,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 0.7077777777777777
+    },
+    "unparsed": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    }
+   },
+   "by_bump_long": {
+    "major": {
+     "n_prs": 9,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": 1.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 28.133055555555554
+    },
+    "minor": {
+     "n_prs": 30,
+     "n_ci_observed": 4,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.4898908403969213
+     ],
+     "merged_rate": 0.8,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 0.6476388888888889
+    },
+    "patch": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "grouped": {
+     "n_prs": 24,
+     "n_ci_observed": 24,
+     "n_ci_failed": 2,
+     "fail_rate": 0.08333333333333333,
+     "wilson95": [
+      0.023158815087796644,
+      0.2584880237049766
+     ],
+     "merged_rate": 0.9583333333333334,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 0.7077777777777777
+    },
+    "unparsed": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    }
+   },
+   "major_vs_patch": {
+    "rr": null,
+    "lo": null,
+    "hi": null,
+    "p_fisher": null,
+    "a_fail": 0,
+    "n1": 0,
+    "c_fail": 0,
+    "n0": 0
+   }
+  },
+  "pytest-dev/pytest": {
+   "ecosystem": "pip",
+   "split": "dev",
+   "n_prs_long": 222,
+   "n_prs_primary": 59,
+   "by_bump_primary": {
+    "major": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "minor": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "patch": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "grouped": {
+     "n_prs": 7,
+     "n_ci_observed": 7,
+     "n_ci_failed": 2,
+     "fail_rate": 0.2857142857142857,
+     "wilson95": [
+      0.08221892324928332,
+      0.6410655504689458
+     ],
+     "merged_rate": 0.7142857142857143,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 8.435555555555556
+    },
+    "unparsed": {
+     "n_prs": 52,
+     "n_ci_observed": 52,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.06879223713445441
+     ],
+     "merged_rate": 0.9615384615384616,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 2.671111111111111
+    }
+   },
+   "by_bump_long": {
+    "major": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "minor": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "patch": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "grouped": {
+     "n_prs": 7,
+     "n_ci_observed": 7,
+     "n_ci_failed": 2,
+     "fail_rate": 0.2857142857142857,
+     "wilson95": [
+      0.08221892324928332,
+      0.6410655504689458
+     ],
+     "merged_rate": 0.7142857142857143,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 8.435555555555556
+    },
+    "unparsed": {
+     "n_prs": 215,
+     "n_ci_observed": 55,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.06528490207976623
+     ],
+     "merged_rate": 0.9534883720930233,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 3.355
+    }
+   },
+   "major_vs_patch": {
+    "rr": null,
+    "lo": null,
+    "hi": null,
+    "p_fisher": null,
+    "a_fail": 0,
+    "n1": 0,
+    "c_fail": 0,
+    "n0": 0
+   }
+  },
+  "webpack/webpack": {
+   "ecosystem": "npm",
+   "split": "dev",
+   "n_prs_long": 826,
+   "n_prs_primary": 210,
+   "by_bump_primary": {
+    "major": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "minor": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "patch": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "grouped": {
+     "n_prs": 167,
+     "n_ci_observed": 167,
+     "n_ci_failed": 93,
+     "fail_rate": 0.5568862275449101,
+     "wilson95": [
+      0.48110709909885524,
+      0.6301071232826192
+     ],
+     "merged_rate": 0.6227544910179641,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 2.8640277777777774
+    },
+    "unparsed": {
+     "n_prs": 43,
+     "n_ci_observed": 43,
+     "n_ci_failed": 16,
+     "fail_rate": 0.37209302325581395,
+     "wilson95": [
+      0.24376338923748797,
+      0.521401909565954
+     ],
+     "merged_rate": 0.7674418604651163,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 1.0988888888888888
+    }
+   },
+   "by_bump_long": {
+    "major": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "minor": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "patch": {
+     "n_prs": 0,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": null,
+     "closed_unmerged_rate": null,
+     "median_hours_to_merge": null
+    },
+    "grouped": {
+     "n_prs": 515,
+     "n_ci_observed": 176,
+     "n_ci_failed": 98,
+     "fail_rate": 0.5568181818181818,
+     "wilson95": [
+      0.48299200795869796,
+      0.6282170543143173
+     ],
+     "merged_rate": 0.39029126213592236,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 5.558333333333334
+    },
+    "unparsed": {
+     "n_prs": 311,
+     "n_ci_observed": 47,
+     "n_ci_failed": 16,
+     "fail_rate": 0.3404255319148936,
+     "wilson95": [
+      0.22167443765161185,
+      0.48329075551835965
+     ],
+     "merged_rate": 0.5273311897106109,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 9.045833333333334
+    }
+   },
+   "major_vs_patch": {
+    "rr": null,
+    "lo": null,
+    "hi": null,
+    "p_fisher": null,
+    "a_fail": 0,
+    "n1": 0,
+    "c_fail": 0,
+    "n0": 0
+   }
+  }
+ },
+ "gate_supported": false,
+ "inconclusive_power": true,
+ "verdict": "INCONCLUSIVE",
+ "exclude_webpack_major_vs_patch": {
+  "rr": 1.6161616161616164,
+  "lo": 1.007560750209159,
+  "hi": 2.592378046695356,
+  "p_fisher": 0.08667537256464586,
+  "a_fail": 16,
+  "n1": 33,
+  "c_fail": 27,
+  "n0": 90
+ },
+ "ci_unobserved_bounds": {
+  "rr_worst_for_h1": {
+   "rr": 1.6161616161616164,
+   "lo": 1.007560750209159,
+   "hi": 2.592378046695356,
+   "p_fisher": 0.08667537256464586
+  },
+  "rr_best_for_h1": {
+   "rr": 1.6161616161616164,
+   "lo": 1.007560750209159,
+   "hi": 2.592378046695356,
+   "p_fisher": 0.08667537256464586
+  },
+  "u_major": 0,
+  "u_patch": 0
+ },
+ "monthly_primary": {
+  "2026-04": {
+   "by_bump": {
+    "major": {
+     "n_prs": 4,
+     "n_ci_observed": 4,
+     "n_ci_failed": 1,
+     "fail_rate": 0.25,
+     "wilson95": [
+      0.04558726029536886,
+      0.6993581599030918
+     ],
+     "merged_rate": 0.75,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 3.792777777777778
+    },
+    "minor": {
+     "n_prs": 19,
+     "n_ci_observed": 19,
+     "n_ci_failed": 10,
+     "fail_rate": 0.5263157894736842,
+     "wilson95": [
+      0.3170780910485948,
+      0.7267019496745859
+     ],
+     "merged_rate": 0.2631578947368421,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 17.70777777777778
+    },
+    "patch": {
+     "n_prs": 20,
+     "n_ci_observed": 20,
+     "n_ci_failed": 4,
+     "fail_rate": 0.2,
+     "wilson95": [
+      0.08065766201776073,
+      0.41601743409331715
+     ],
+     "merged_rate": 0.8,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 15.63375
+    },
+    "grouped": {
+     "n_prs": 24,
+     "n_ci_observed": 24,
+     "n_ci_failed": 9,
+     "fail_rate": 0.375,
+     "wilson95": [
+      0.21159367459047676,
+      0.5729003770473553
+     ],
+     "merged_rate": 0.7083333333333334,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 3.4419444444444443
+    },
+    "unparsed": {
+     "n_prs": 34,
+     "n_ci_observed": 34,
+     "n_ci_failed": 10,
+     "fail_rate": 0.29411764705882354,
+     "wilson95": [
+      0.16834630593988026,
+      0.4616890993039748
+     ],
+     "merged_rate": 0.7058823529411765,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 4.334583333333333
+    }
+   },
+   "major_vs_patch": {
+    "rr": 1.25,
+    "lo": 0.1850381883285346,
+    "hi": 8.444202864901525,
+    "p_fisher": 1.0,
+    "a_fail": 1,
+    "n1": 4,
+    "c_fail": 4,
+    "n0": 20
+   }
+  },
+  "2026-05": {
+   "by_bump": {
+    "major": {
+     "n_prs": 2,
+     "n_ci_observed": 2,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.6576197760453506
+     ],
+     "merged_rate": 0.5,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 0.5325
+    },
+    "minor": {
+     "n_prs": 11,
+     "n_ci_observed": 11,
+     "n_ci_failed": 6,
+     "fail_rate": 0.5454545454545454,
+     "wilson95": [
+      0.2800915357859759,
+      0.7872872851236217
+     ],
+     "merged_rate": 0.36363636363636365,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 57.997083333333336
+    },
+    "patch": {
+     "n_prs": 19,
+     "n_ci_observed": 19,
+     "n_ci_failed": 8,
+     "fail_rate": 0.42105263157894735,
+     "wilson95": [
+      0.23141891166171535,
+      0.637240966168742
+     ],
+     "merged_rate": 0.5263157894736842,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 55.48597222222222
+    },
+    "grouped": {
+     "n_prs": 16,
+     "n_ci_observed": 16,
+     "n_ci_failed": 5,
+     "fail_rate": 0.3125,
+     "wilson95": [
+      0.14164643765150897,
+      0.5559564434725178
+     ],
+     "merged_rate": 0.625,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 2.153611111111111
+    },
+    "unparsed": {
+     "n_prs": 35,
+     "n_ci_observed": 35,
+     "n_ci_failed": 8,
+     "fail_rate": 0.22857142857142856,
+     "wilson95": [
+      0.12065879772769536,
+      0.3901731702973419
+     ],
+     "merged_rate": 0.8,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 2.5590277777777777
+    }
+   },
+   "major_vs_patch": {
+    "rr": 0.39215686274509803,
+    "lo": 0.02968137536972088,
+    "hi": 5.181262764358343,
+    "p_fisher": 0.5047619047619043,
+    "a_fail": 0,
+    "n1": 2,
+    "c_fail": 8,
+    "n0": 19
+   }
+  },
+  "2026-06": {
+   "by_bump": {
+    "major": {
+     "n_prs": 13,
+     "n_ci_observed": 13,
+     "n_ci_failed": 6,
+     "fail_rate": 0.46153846153846156,
+     "wilson95": [
+      0.23206067674961361,
+      0.7085620444143711
+     ],
+     "merged_rate": 0.6153846153846154,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 7.3694444444444445
+    },
+    "minor": {
+     "n_prs": 11,
+     "n_ci_observed": 11,
+     "n_ci_failed": 2,
+     "fail_rate": 0.18181818181818182,
+     "wilson95": [
+      0.051367689278583956,
+      0.47698056435423286
+     ],
+     "merged_rate": 0.5454545454545454,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 0.871388888888889
+    },
+    "patch": {
+     "n_prs": 18,
+     "n_ci_observed": 18,
+     "n_ci_failed": 1,
+     "fail_rate": 0.05555555555555555,
+     "wilson95": [
+      0.009875190868776959,
+      0.2575730099608091
+     ],
+     "merged_rate": 0.9444444444444444,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 3.703333333333333
+    },
+    "grouped": {
+     "n_prs": 28,
+     "n_ci_observed": 28,
+     "n_ci_failed": 12,
+     "fail_rate": 0.42857142857142855,
+     "wilson95": [
+      0.2650854701640365,
+      0.6092921450416022
+     ],
+     "merged_rate": 0.5714285714285714,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 1.2830555555555554
+    },
+    "unparsed": {
+     "n_prs": 42,
+     "n_ci_observed": 42,
+     "n_ci_failed": 11,
+     "fail_rate": 0.2619047619047619,
+     "wilson95": [
+      0.15302640221333952,
+      0.4106873082994753
+     ],
+     "merged_rate": 0.5952380952380952,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 11.239722222222222
+    }
+   },
+   "major_vs_patch": {
+    "rr": 8.307692307692308,
+    "lo": 1.1320110879852319,
+    "hi": 60.96914792780752,
+    "p_fisher": 0.012398961809417828,
+    "a_fail": 6,
+    "n1": 13,
+    "c_fail": 1,
+    "n0": 18
+   }
+  },
+  "2026-07": {
+   "by_bump": {
+    "major": {
+     "n_prs": 6,
+     "n_ci_observed": 6,
+     "n_ci_failed": 4,
+     "fail_rate": 0.6666666666666666,
+     "wilson95": [
+      0.29999331299474324,
+      0.9032285897864654
+     ],
+     "merged_rate": 0.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": null
+    },
+    "minor": {
+     "n_prs": 15,
+     "n_ci_observed": 15,
+     "n_ci_failed": 2,
+     "fail_rate": 0.13333333333333333,
+     "wilson95": [
+      0.03736125876428492,
+      0.37881983053980567
+     ],
+     "merged_rate": 0.3333333333333333,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 703.8638888888889
+    },
+    "patch": {
+     "n_prs": 5,
+     "n_ci_observed": 5,
+     "n_ci_failed": 1,
+     "fail_rate": 0.2,
+     "wilson95": [
+      0.03622410822563066,
+      0.6244653729700049
+     ],
+     "merged_rate": 0.8,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 210.8901388888889
+    },
+    "grouped": {
+     "n_prs": 39,
+     "n_ci_observed": 39,
+     "n_ci_failed": 18,
+     "fail_rate": 0.46153846153846156,
+     "wilson95": [
+      0.3156688550440403,
+      0.6143055184171362
+     ],
+     "merged_rate": 0.5641025641025641,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 1.657361111111111
+    },
+    "unparsed": {
+     "n_prs": 42,
+     "n_ci_observed": 42,
+     "n_ci_failed": 6,
+     "fail_rate": 0.14285714285714285,
+     "wilson95": [
+      0.06715966976757391,
+      0.2784108960016483
+     ],
+     "merged_rate": 0.6666666666666666,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 7.132361111111112
+    }
+   },
+   "major_vs_patch": {
+    "rr": 3.333333333333333,
+    "lo": 0.5282871356260669,
+    "hi": 21.03233329341526,
+    "p_fisher": 0.24242424242424332,
+    "a_fail": 4,
+    "n1": 6,
+    "c_fail": 1,
+    "n0": 5
+   }
+  },
+  "2026-08": {
+   "by_bump": {
+    "major": {
+     "n_prs": 2,
+     "n_ci_observed": 2,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.6576197760453506
+     ],
+     "merged_rate": 0.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": null
+    },
+    "minor": {
+     "n_prs": 12,
+     "n_ci_observed": 12,
+     "n_ci_failed": 5,
+     "fail_rate": 0.4166666666666667,
+     "wilson95": [
+      0.1932603124346072,
+      0.6804886891575758
+     ],
+     "merged_rate": 0.25,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 586.4752777777778
+    },
+    "patch": {
+     "n_prs": 4,
+     "n_ci_observed": 4,
+     "n_ci_failed": 2,
+     "fail_rate": 0.5,
+     "wilson95": [
+      0.15003898774401986,
+      0.8499610122559802
+     ],
+     "merged_rate": 0.5,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 239.55930555555554
+    },
+    "grouped": {
+     "n_prs": 31,
+     "n_ci_observed": 31,
+     "n_ci_failed": 9,
+     "fail_rate": 0.2903225806451613,
+     "wilson95": [
+      0.16095800079274927,
+      0.4659232947267443
+     ],
+     "merged_rate": 0.5806451612903226,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 1.7309722222222224
+    },
+    "unparsed": {
+     "n_prs": 50,
+     "n_ci_observed": 50,
+     "n_ci_failed": 9,
+     "fail_rate": 0.18,
+     "wilson95": [
+      0.09770192623042152,
+      0.30796053788389155
+     ],
+     "merged_rate": 0.74,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 69.59277777777778
+    }
+   },
+   "major_vs_patch": {
+    "rr": 0.3333333333333333,
+    "lo": 0.02290424754115305,
+    "hi": 4.851113790639618,
+    "p_fisher": 0.4666666666666654,
+    "a_fail": 0,
+    "n1": 2,
+    "c_fail": 2,
+    "n0": 4
+   }
+  },
+  "2026-09": {
+   "by_bump": {
+    "major": {
+     "n_prs": 1,
+     "n_ci_observed": 1,
+     "n_ci_failed": 1,
+     "fail_rate": 1.0,
+     "wilson95": [
+      0.2065493117918027,
+      1.0
+     ],
+     "merged_rate": 0.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": null
+    },
+    "minor": {
+     "n_prs": 15,
+     "n_ci_observed": 15,
+     "n_ci_failed": 6,
+     "fail_rate": 0.4,
+     "wilson95": [
+      0.19824496026274246,
+      0.6425317004565552
+     ],
+     "merged_rate": 0.6,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 235.6822222222222
+    },
+    "patch": {
+     "n_prs": 13,
+     "n_ci_observed": 13,
+     "n_ci_failed": 4,
+     "fail_rate": 0.3076923076923077,
+     "wilson95": [
+      0.12680703567070326,
+      0.5763065701492199
+     ],
+     "merged_rate": 0.5384615384615384,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 14.751666666666667
+    },
+    "grouped": {
+     "n_prs": 30,
+     "n_ci_observed": 30,
+     "n_ci_failed": 11,
+     "fail_rate": 0.36666666666666664,
+     "wilson95": [
+      0.21873920712263448,
+      0.5448643648137528
+     ],
+     "merged_rate": 0.5333333333333333,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 2.5755555555555554
+    },
+    "unparsed": {
+     "n_prs": 53,
+     "n_ci_observed": 53,
+     "n_ci_failed": 16,
+     "fail_rate": 0.3018867924528302,
+     "wilson95": [
+      0.19518302657849879,
+      0.4353683277796813
+     ],
+     "merged_rate": 0.4716981132075472,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 9.69138888888889
+    }
+   },
+   "major_vs_patch": {
+    "rr": 3.25,
+    "lo": 1.4380106779043338,
+    "hi": 7.345216667927059,
+    "p_fisher": 0.35714285714285676,
+    "a_fail": 1,
+    "n1": 1,
+    "c_fail": 4,
+    "n0": 13
+   }
+  },
+  "2026-10": {
+   "by_bump": {
+    "major": {
+     "n_prs": 4,
+     "n_ci_observed": 4,
+     "n_ci_failed": 3,
+     "fail_rate": 0.75,
+     "wilson95": [
+      0.3006418400969081,
+      0.954412739704631
+     ],
+     "merged_rate": 0.25,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 543.6894444444445
+    },
+    "minor": {
+     "n_prs": 9,
+     "n_ci_observed": 9,
+     "n_ci_failed": 6,
+     "fail_rate": 0.6666666666666666,
+     "wilson95": [
+      0.35420213352505864,
+      0.8794161825659264
+     ],
+     "merged_rate": 0.2222222222222222,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 581.1891666666667
+    },
+    "patch": {
+     "n_prs": 10,
+     "n_ci_observed": 10,
+     "n_ci_failed": 7,
+     "fail_rate": 0.7,
+     "wilson95": [
+      0.3967781453459709,
+      0.892208733443606
+     ],
+     "merged_rate": 0.4,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 621.6384722222222
+    },
+    "grouped": {
+     "n_prs": 43,
+     "n_ci_observed": 43,
+     "n_ci_failed": 21,
+     "fail_rate": 0.4883720930232558,
+     "wilson95": [
+      0.3461744744443934,
+      0.6324769163559194
+     ],
+     "merged_rate": 0.6046511627906976,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 4.787638888888889
+    },
+    "unparsed": {
+     "n_prs": 66,
+     "n_ci_observed": 66,
+     "n_ci_failed": 21,
+     "fail_rate": 0.3181818181818182,
+     "wilson95": [
+      0.21849006663094306,
+      0.43787449985397375
+     ],
+     "merged_rate": 0.5303030303030303,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 8.0475
+    }
+   },
+   "major_vs_patch": {
+    "rr": 1.0714285714285714,
+    "lo": 0.5340579112952151,
+    "hi": 2.149503189437641,
+    "p_fisher": 0.999999999999995,
+    "a_fail": 3,
+    "n1": 4,
+    "c_fail": 7,
+    "n0": 10
+   }
+  },
+  "2026-11": {
+   "by_bump": {
+    "major": {
+     "n_prs": 1,
+     "n_ci_observed": 1,
+     "n_ci_failed": 1,
+     "fail_rate": 1.0,
+     "wilson95": [
+      0.2065493117918027,
+      1.0
+     ],
+     "merged_rate": 0.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": null
+    },
+    "minor": {
+     "n_prs": 1,
+     "n_ci_observed": 1,
+     "n_ci_failed": 1,
+     "fail_rate": 1.0,
+     "wilson95": [
+      0.2065493117918027,
+      1.0
+     ],
+     "merged_rate": 0.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": null
+    },
+    "patch": {
+     "n_prs": 1,
+     "n_ci_observed": 1,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.7934506882081973
+     ],
+     "merged_rate": 1.0,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 0.6816666666666666
+    },
+    "grouped": {
+     "n_prs": 38,
+     "n_ci_observed": 38,
+     "n_ci_failed": 15,
+     "fail_rate": 0.39473684210526316,
+     "wilson95": [
+      0.25598075655231917,
+      0.5528213212457818
+     ],
+     "merged_rate": 0.6842105263157895,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 6.321805555555556
+    },
+    "unparsed": {
+     "n_prs": 35,
+     "n_ci_observed": 35,
+     "n_ci_failed": 14,
+     "fail_rate": 0.4,
+     "wilson95": [
+      0.2555072876325803,
+      0.5642729111134861
+     ],
+     "merged_rate": 0.22857142857142856,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 22.724583333333335
+    }
+   },
+   "major_vs_patch": {
+    "rr": 3.0,
+    "lo": 0.23890474689375324,
+    "hi": 37.67191785436779,
+    "p_fisher": 1.0,
+    "a_fail": 1,
+    "n1": 1,
+    "c_fail": 0,
+    "n0": 1
+   }
+  }
+ },
+ "yearly_long_outcomes": {
+  "2024": {
+   "by_bump_outcomes": {
+    "major": {
+     "n_prs": 66,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": 0.6212121212121212,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 1.5863888888888888
+    },
+    "minor": {
+     "n_prs": 104,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": 0.8461538461538461,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 0.9366666666666668
+    },
+    "patch": {
+     "n_prs": 198,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": 0.7727272727272727,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 0.9886111111111111
+    },
+    "grouped": {
+     "n_prs": 243,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": 0.29218106995884774,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 16.173055555555557
+    },
+    "unparsed": {
+     "n_prs": 294,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": 0.5476190476190477,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 8.967222222222222
+    }
+   }
+  },
+  "2025": {
+   "by_bump_outcomes": {
+    "major": {
+     "n_prs": 166,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": 0.22289156626506024,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 5.987222222222222
+    },
+    "minor": {
+     "n_prs": 85,
+     "n_ci_observed": 1,
+     "n_ci_failed": 0,
+     "fail_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.7934506882081973
+     ],
+     "merged_rate": 0.7411764705882353,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 6.2475
+    },
+    "patch": {
+     "n_prs": 132,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": 0.946969696969697,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 1.5702777777777779
+    },
+    "grouped": {
+     "n_prs": 245,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": 0.3346938775510204,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 9.949583333333333
+    },
+    "unparsed": {
+     "n_prs": 127,
+     "n_ci_observed": 0,
+     "n_ci_failed": 0,
+     "fail_rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "merged_rate": 0.8110236220472441,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 7.508611111111111
+    }
+   }
+  },
+  "2026": {
+   "by_bump_outcomes": {
+    "major": {
+     "n_prs": 49,
+     "n_ci_observed": 36,
+     "n_ci_failed": 18,
+     "fail_rate": 0.5,
+     "wilson95": [
+      0.3447432529897015,
+      0.6552567470102986
+     ],
+     "merged_rate": 0.4897959183673469,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 5.044444444444444
+    },
+    "minor": {
+     "n_prs": 134,
+     "n_ci_observed": 111,
+     "n_ci_failed": 48,
+     "fail_rate": 0.43243243243243246,
+     "wilson95": [
+      0.34405636651342697,
+      0.5253287828383896
+     ],
+     "merged_rate": 0.43283582089552236,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 30.45638888888889
+    },
+    "patch": {
+     "n_prs": 162,
+     "n_ci_observed": 110,
+     "n_ci_failed": 32,
+     "fail_rate": 0.2909090909090909,
+     "wilson95": [
+      0.21423583286042736,
+      0.3816934493884516
+     ],
+     "merged_rate": 0.6851851851851852,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 15.633888888888889
+    },
+    "grouped": {
+     "n_prs": 320,
+     "n_ci_observed": 263,
+     "n_ci_failed": 105,
+     "fail_rate": 0.39923954372623577,
+     "wilson95": [
+      0.3419112331348061,
+      0.45946895635225204
+     ],
+     "merged_rate": 0.575,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 3.295
+    },
+    "unparsed": {
+     "n_prs": 455,
+     "n_ci_observed": 386,
+     "n_ci_failed": 105,
+     "fail_rate": 0.27202072538860106,
+     "wilson95": [
+      0.23003634173681808,
+      0.3184980791401807
+     ],
+     "merged_rate": 0.6043956043956044,
+     "closed_unmerged_rate": 0.0,
+     "median_hours_to_merge": 8.950277777777778
+    }
+   }
+  }
+ },
+ "patch_baseline_fail_rate": 0.3,
+ "detectable_rr_80pct": 1.9212767525394532,
+ "gate_rule": "SUPPORTED iff pooled RR>=1.8 AND pooled lower95>1.2 AND holdout RR>=1.3; INCONCLUSIVE iff major n<40 or patch n<80 (primary CI-observed)",
+ "audit_parse_keys": [
+  "microsoft/vscode#340399",
+  "actions/checkout#1768",
+  "webpack/webpack#19668",
+  "microsoft/TypeScript#64562",
+  "microsoft/vscode#230720",
+  "actions/setup-node#1194",
+  "microsoft/vscode#256538",
+  "pytest-dev/pytest#13336",
+  "webpack/webpack#22376",
+  "pytest-dev/pytest#14659",
+  "apache/commons-io#793",
+  "microsoft/TypeScript#62942",
+  "microsoft/vscode#343328",
+  "webpack/webpack#18031",
+  "psf/requests#7073",
+  "apache/commons-lang#1498",
+  "webpack/webpack#18801",
+  "actions/checkout#1820",
+  "apache/commons-io#670",
+  "microsoft/vscode#249029",
+  "microsoft/vscode#289809",
+  "apache/commons-lang#1274",
+  "microsoft/vscode#292663",
+  "pallets/flask#5468",
+  "microsoft/TypeScript#63571",
+  "pytest-dev/pytest#14370",
+  "webpack/webpack#19896",
+  "microsoft/vscode#303716",
+  "google/guava#6945",
+  "apache/commons-io#724"
+ ],
+ "audit_ci_keys": [
+  "microsoft/vscode#308557",
+  "microsoft/vscode#312161",
+  "actions/setup-node#1610",
+  "actions/checkout#2488",
+  "apache/commons-io#884",
+  "microsoft/vscode#310377",
+  "apache/commons-io#935",
+  "microsoft/vscode#320621",
+  "microsoft/vscode#319997",
+  "actions/setup-python#1386",
+  "actions/setup-python#1361",
+  "microsoft/vscode#312122",
+  "actions/setup-node#1639",
+  "microsoft/vscode#321669",
+  "apache/commons-io#839",
+  "actions/checkout#2538",
+  "actions/setup-python#1375",
+  "actions/setup-node#1602",
+  "microsoft/vscode#321443",
+  "actions/setup-node#1589"
+ ],
+ "seed": 20261218
+}

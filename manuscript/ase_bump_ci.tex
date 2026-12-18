@@ -1,0 +1,315 @@
+\documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}
+\usepackage{mathptmx}
+\usepackage{graphicx,amsmath,amssymb}
+\usepackage{url}
+\usepackage{booktabs}
+\raggedbottom
+\begin{document}
+\title[Version-bump type and CI failure in dependency updates]{Version-bump type does not predict CI failure in automated dependency-update pull requests: a preregistered multi-ecosystem study with repository holdout validation}
+\author*[1]{\fnm{Jiaxi} \sur{Zhao}}\email{toniadreal11@gmail.com}
+\affil[1]{\orgname{Independent Researcher}, \orgaddress{\city{Ningbo}, \country{China}}}
+\abstract{Automated dependency-update pull requests are routinely triaged by semantic-versioning bump type, on the assumption that major bumps are more likely to break continuous integration (CI) than patch bumps. We test this assumption in a preregistered empirical study of Dependabot pull requests in 15 active open-source repositories across the npm, pip, Maven, and GitHub Actions ecosystems. The primary analysis window (1 April to 30 November 2026) contains 822 pull requests with complete CI observability, including 531 single-dependency updates with parseable version bumps (75 major, 208 minor, 248 patch). The preregistered hypothesis required a major-versus-patch CI-failure risk ratio of at least 1.8, a 95\% confidence-interval lower bound above 1.2, and a holdout-repository risk ratio of at least 1.3. None of the three gates was met: the pooled risk ratio was 0.97 (95\% CI [0.63, 1.49]), the holdout risk ratio was 0.99, and failure rates showed no dose-response ordering (patch 27.4\%, major 26.7\%, minor 32.2\%). The study was powered to detect a risk ratio of 1.65, and the observed interval excludes effects of 1.8 or larger, so the negative result is informative rather than inconclusive. Maintainer behaviour, by contrast, does discriminate by bump type over a longer window, and grouped updates fail more often in a strongly repository-dependent way. Bump type alone is therefore a poor triage signal for CI risk.}
+\keywords{Dependabot, dependency updates, continuous integration, semantic versioning, empirical software engineering, negative results}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Software projects depend on third-party libraries whose updates arrive continuously, and dependency management is a persistent source of risk and effort \citep{Pashchenko2020,Kula2017,Wang2020}. Vulnerable dependencies propagate through package networks \citep{Decan2018,Prana2021}, supply-chain attacks exploit the update channel itself \citep{Ohm2020,Ladisa2022,Duan2020}, and bloated or stale dependency sets accumulate measurable cost \citep{SotoValero2021,Weeraddana2024}. Automated update bots, above all Dependabot, respond to this pressure by opening pull requests that bump a dependency from one version to another. Early evidence showed that such automated pull requests can encourage developers to upgrade out-of-date dependencies \citep{Mirhosseini2017}, and a substantial empirical literature now studies how bot pull requests are received, merged, or ignored \citep{Wessel2018,Dey2020,Erlenhov2019,Santhanam2022}.
+
+In practice, maintainers and triage automation treat the semantic-versioning bump type of an update as a risk signal. A major bump is expected to carry breaking changes, a minor bump to add compatible functionality, and a patch bump to be safe. This expectation has empirical roots: breaking changes do occur disproportionately in major releases, although adherence to semantic versioning is imperfect \citep{Raemaekers2014,Raemaekers2017,Ochoa2022,Zhang2022,Li2023,Bogart2021}. If bump type predicts breakage, it should also predict failure of the continuous integration (CI) checks that run on the update pull request, and bump-type-based triage (auto-merging patch bumps, scrutinising major bumps) would rest on solid ground.
+
+Whether it does is an empirical question that prior work leaves open. Studies of Dependabot security updates measure acceptance and vulnerability mitigation rather than CI outcomes \citep{Alfadel2021,Mohayeji2023,Rebatchi2024,Mohayeji2025}, and build-failure research generally predicts failure from change characteristics rather than from version semantics \citep{Hassan2017,Hassan2019,Saidani2022}. Alfadel et al.\ \citep{Alfadel2021} notably found no strong association between potential breakage risk and merge time for security pull requests, which makes a null result for CI failure a genuinely plausible outcome rather than a foregone conclusion.
+
+This paper tests the bump-type--CI-failure link directly, under a design frozen before outcome data were examined. We enumerate all Dependabot pull requests in 15 active repositories spanning four ecosystems, classify each single-dependency update by bump type from its title, and label CI failure from the check conclusions on the pull request head commit. The hypothesis, decision gates, repository split into development and holdout sets, and analysis plan were preregistered in an experiment contract; amendments (a data-channel correction, a CI-retention-driven window correction, a truncation-completion rule, and a title-parser correction triggered by a preregistered audit clause) are documented and their effects reported. Figure~\ref{fig:framework} summarises the pipeline under observation.
+
+Our contributions are as follows. First, we provide a preregistered, holdout-validated test of whether bump type predicts CI failure, with an explicit power analysis that separates ``no effect'' from ``insufficient power''. Second, we report an informative negative result: with 75 major and 248 patch updates in the primary window, the study detects risk ratios of 1.65 or larger at 80\% power, and the observed confidence interval excludes the preregistered 1.8 threshold. Third, we document two secondary structures that qualify the negative result: maintainer merge behaviour discriminates by bump type over a longer window even though CI failure does not, and grouped updates fail more often than patch updates in a way that is strongly repository-dependent. Fourth, we report a measurement finding with consequences for repository mining generally: platform retention of check data creates a sharp observability boundary, which we quantify and design around.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig01.pdf}
+\caption{Automated dependency-update pipeline and the three observation points of this study: the version pair stated in the pull-request title (bump type), the check conclusions on the head commit (CI outcome), and the merge/close outcome with its timing. Structural diagram; repository frame and windows from the preregistered contract.}
+\label{fig:framework}
+\end{figure}
+
+\section{Background and related work}\label{sec:related}
+
+\subsection{Dependency updates and update bots}
+
+Keeping dependencies current is a recognised maintenance burden: developers delay updates, and update decisions trade off breakage risk against vulnerability exposure \citep{Kula2017,Pashchenko2020}. The risk side is well documented. Security vulnerabilities propagate through dependency networks \citep{Decan2018,Prana2021}; vulnerability-fixing processes in open-source projects have distinctive dynamics \citep{Canfora2020,Imtiaz2023}; suspicious or malicious package updates are a distinct threat class \citep{Garrett2019,Ohm2020}; and highly selected packages concentrate ecosystem risk \citep{Mujahid2023}. Update bots emerged as the automation response. Mirhosseini and Parnin \citep{Mirhosseini2017} showed that automated pull requests encourage upgrades of out-of-date dependencies. Subsequent work characterises bots in software engineering broadly \citep{Erlenhov2019,Dey2020,Santhanam2022}, documents their power and their friction in pull-request workflows \citep{Wessel2018,Wessel2020,Wessel2021}, and studies Dependabot specifically: how security updates are resolved \citep{Mohayeji2023}, how security pull requests are used and accepted \citep{Alfadel2021,Rebatchi2024}, and how Dependabot affects vulnerability mitigation at scale \citep{Mohayeji2025}. None of these studies uses CI check outcomes as the primary endpoint or contrasts bump types as a dose variable, which is the gap this paper addresses. Our study also differs in period: it covers the grouped-update era, in which Dependabot can batch several dependency updates into one pull request, a mechanism absent from the earlier security-update studies.
+
+\subsection{Semantic versioning and breaking change}
+
+Semantic versioning promises that major increments signal incompatible changes. Empirical studies of the Maven repository find that breaking changes are common and only loosely aligned with version increments \citep{Raemaekers2014,Raemaekers2017,Ochoa2022}. Static detection of versioning disobedience confirms that releases frequently violate their declared bump semantics \citep{Zhang2022}, a large-scale Golang study reaches similar conclusions \citep{Li2023}, and Bogart et al.\ \citep{Bogart2021} analyse when and how breaking changes are made in practice. This literature motivates our hypothesis (major bumps should break more) while simultaneously warning that the signal is noisy (declared bump type is an imperfect proxy for actual incompatibility). A null result for CI failure is therefore interpretable in two ways, which we separate in Section~\ref{sec:discussion}: bump type may fail to predict breakage, or CI failure may fail to register breakage.
+
+\subsection{CI failure, pull-request outcomes, and mining methodology}
+
+Build-failure prediction is a mature line of work, from change-aware prediction models \citep{Hassan2017} to deep-learning predictors \citep{Saidani2022} and stall-avoidance techniques \citep{Hassan2019}. Two findings from this literature matter for our design. First, a substantial share of build failures is unrelated to the change under test \citep{Huang2026}, and test-suite composition (unit versus integration) shapes what failure means \citep{Orellana2017}; CI failure is thus a noisy outcome that dilutes any bump-type effect, a threat we quantify through the composition of failing checks. Second, dependency-induced waste in CI is itself measurable \citep{Weeraddana2024}, underscoring that dependency changes and CI outcomes interact in ways beyond breakage. On the outcome side, pull-request acceptance factors and merge practices are well studied \citep{Weigerber2008,Rigby2013,Soares2015,Kononenko2018}, providing the context for our secondary analysis of merge behaviour. Methodologically, we follow established guidance on mining GitHub: pull-based development data require care about what the platform records \citep{Gousios2014,Gousios2014b}, mining has known perils \citep{Kalliamvakou2014}, and engineered-project curation matters for validity \citep{Munaiah2017,Pickerill2020}. Our repository frame is deliberately a curated set of active, CI-using projects, and our conclusions are scoped accordingly.
+
+\section{Study design}\label{sec:design}
+
+\subsection{Research questions and preregistered decision rule}
+
+The study asks three questions. \textbf{RQ1} (primary): among single-dependency Dependabot version-update pull requests, does semantic-versioning bump type predict CI failure, and does the major-versus-patch failure risk ratio reach a preregistered threshold? \textbf{RQ2} (secondary): how do merge outcomes (merge rate, closed-unmerged rate, time to merge) vary by bump type, and how does CI failure relate to outcome? \textbf{RQ3} (secondary): how do grouped updates compare with single-dependency patch updates, and does a 0.x-semantics adjustment change the RQ1 answer?
+
+The hypothesis H1 states that major-bump pull requests fail CI at at least 1.8 times the rate of patch-bump pull requests. H1 is judged \textsc{Supported} only if all three preregistered gates hold: (1) the pooled major-versus-patch risk ratio (RR) is at least 1.8; (2) the lower bound of its 95\% confidence interval exceeds 1.2; (3) the risk ratio in the holdout repository set is at least 1.3. If any gate fails, the verdict is \textsc{Not Supported}. A separate power exit applies: if the major group has fewer than 40 CI-observable pull requests or the patch group fewer than 80, the verdict is \textsc{Inconclusive} instead. Dose-response monotonicity (patch $\leq$ minor $\leq$ major failure rates) is reported but is not a gate. Figure~\ref{fig:logic} shows the decision structure.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig02.pdf}
+\caption{Preregistered decision structure for RQ1. Thresholds were frozen before outcome data were examined; observed values are shown at each gate. The power exit (major $n<40$ or patch $n<80$) did not trigger.}
+\label{fig:logic}
+\end{figure}
+
+\subsection{Repository frame and windows}
+
+The frame comprises 15 repositories with active Dependabot use and CI, stratified by ecosystem: npm (webpack/webpack, microsoft/vscode, microsoft/TypeScript, eslint/eslint), pip (pytest-dev/pytest, psf/requests, pallets/flask, pallets/click), Maven (apache/commons-io, apache/commons-lang, google/guava), and GitHub Actions (actions/setup-python, actions/setup-node, actions/checkout, actions/cache). Eight repositories form the development set and seven the holdout set, frozen before collection. Table~\ref{tab:repos} lists the frame.
+
+Two windows are used. The \emph{long window} (1 January 2024 to 30 November 2026; 2,780 pull requests) supports outcome analyses that do not depend on CI data retention. The \emph{primary window} (1 April to 30 November 2026; 822 pull requests) supports all CI-failure analyses. The primary window start was set by a retention boundary discovered during collection: check contexts for pull requests created before April 2026 have been purged by the platform (verified through both GraphQL and REST channels), so CI outcomes are unobservable there regardless of bump type. Figure~\ref{fig:retention} quantifies this boundary. Because the boundary is a function of calendar time and not of bump type, it narrows the conclusion domain (active repositories in 2026) without inducing selection bias in the bump-type contrast.
+
+\begin{table*}[t]
+\centering
+\caption{Repository frame. Split was frozen before collection. Primary window: 2026-04-01 to 2026-11-30. Data: \texttt{data/tables/per\_repo.csv} (frozen dataset SHA-256 \texttt{05afcccf\ldots a902}).}
+\label{tab:repos}
+\begin{tabular}{llrrr}
+\toprule
+Repository & Ecosystem & Split & Long-window PRs & Primary-window PRs \\
+\midrule
+webpack/webpack & npm & dev & 826 & 210 \\
+microsoft/vscode & npm & holdout & 530 & 315 \\
+microsoft/TypeScript & npm & dev & 141 & 41 \\
+eslint/eslint & npm & holdout & 28 & 20 \\
+pytest-dev/pytest & pip & dev & 222 & 59 \\
+psf/requests & pip & holdout & 63 & 25 \\
+pallets/flask & pip & dev & 22 & 0 \\
+pallets/click & pip & holdout & 13 & 0 \\
+apache/commons-io & maven & dev & 209 & 9 \\
+apache/commons-lang & maven & holdout & 181 & 1 \\
+google/guava & maven & dev & 113 & 21 \\
+actions/setup-python & github-actions & holdout & 167 & 36 \\
+actions/setup-node & github-actions & dev & 129 & 42 \\
+actions/checkout & github-actions & holdout & 96 & 38 \\
+actions/cache & github-actions & dev & 40 & 5 \\
+\midrule
+Total & & & 2,780 & 822 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig04.pdf}
+\caption{CI-data retention boundary. Share of Dependabot pull requests per creation month retaining at least one check context (GraphQL collection, deduplicated; 2024-01 to 2026-11). Contexts are absent before 2026-04 and complete from 2026-04 onward, which fixes the primary window. Data: \texttt{data/prs\_graphql.jsonl} and \texttt{data/prs\_graphql\_ext.jsonl}.}
+\label{fig:retention}
+\end{figure}
+
+\subsection{Variables and measurement}
+
+\textbf{Bump type.} Single-dependency updates are classified from the pull-request title pattern \texttt{Bump <dep> from <v1> to <v2>}: the first differing numeric version component determines major, minor, or patch (integer versions such as GitHub Actions \texttt{from 6 to 7} are zero-padded). Titles indicating grouped updates are classified \emph{grouped}; titles without a parseable version pair are \emph{unparsed}. A 0.x sensitivity variant treats 0.x minor increments as major-equivalent. The initial parser missed conventional-commit title prefixes (for example \texttt{chore(deps): bump \ldots}); a preregistered audit clause triggered a parser correction and a full re-run, and both versions of the results are reported for transparency (Section~\ref{sec:sensitivity}).
+
+\textbf{CI failure.} For each pull request we take the check conclusions on its head commit. A pull request is labelled CI-failed if any latest completed check run concludes in \{failure, timed\_out, action\_required, startup\_failure\} or any status context reports failure; cancelled, skipped, neutral, and success count as non-failure. Where the context list is truncated by the API, the aggregated rollup state is used after a validation recheck (below). A pull request is CI-observable if it has at least one completed check run or status context; in the primary window observability is 100\% (822/822).
+
+\textbf{Outcomes.} Merged (merge timestamp present), closed-unmerged, or open; time to merge in hours for merged pull requests.
+
+\subsection{Measurement audits}
+
+Four audits guard the measurement pipeline. (i) \emph{Channel equivalence}: for a seeded random sample of 20 primary-window pull requests, GraphQL-derived CI labels agree with independently fetched REST labels in 20/20 cases. (ii) \emph{Truncation completion}: 78 pull requests have truncated context lists; 21 were fully rechecked through REST (all 15 rollup failures plus samples), agreeing with the rollup rule in 21/21 cases; the remaining 57 are labelled by rollup state. (iii) \emph{Parse audit}: 30 seeded titles were manually checked for dependency, from/to versions, and bump class, with 30/30 correct after the parser correction; the 42 residual unparsed titles were census-classified (40 multi-dependency titles without version pairs, 1 SHA version, 1 non-bump title). (iv) \emph{Independent re-run}: the full analysis was re-executed on a second machine from the transferred raw data; the frozen dataset hash and all headline numbers matched byte-for-byte.
+
+\subsection{Analysis}
+
+We report failure rates with Wilson 95\% intervals; risk ratios with log-method 95\% intervals and Fisher exact tests; a Cochran--Mantel--Haenszel (CMH) common risk ratio across repositories; ecosystem-stratified risk ratios; development/holdout estimates; the 0.x adjustment; and sensitivity variants (excluding the largest repository, the original April--June sub-window, and CI-unobservability bounds, which degenerate to the point estimate because primary-window observability is complete). Power is computed at two-sided $\alpha=0.05$ from the actual group sizes and the patch baseline rate. All numbers come from scripts run on the frozen dataset (\texttt{data/frozen\_prs.csv}, SHA-256 \texttt{05afcccf19564083d6f3bcb7bc45e385c1be6cabb38e962d093893fab057a902}); the figure script re-asserts the frozen headline values before rendering.
+
+\section{Results}\label{sec:results}
+
+\subsection{Sample}\label{sec:sample}
+
+The primary window contains 822 Dependabot pull requests. Of these, 531 are single-dependency updates with parseable bumps (75 major, 208 minor, 248 patch), 249 are grouped updates, and 42 (5.1\%) are unparsed. Figure~\ref{fig:composition} shows the per-repository composition: microsoft/vscode contributes 315 pull requests (38\%) and webpack/webpack 210, so single-repository dominance is a design concern addressed through stratification and sensitivity analysis rather than assumed away. Two pip repositories (flask, click) contribute no primary-window pull requests and drop out of CI analyses naturally. CI observability in the primary window is complete (822/822), so no observability adjustment is needed; Figure~\ref{fig:retention} shows why this completeness does not extend to earlier months.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig03.pdf}
+\caption{Primary-window sample composition by repository and bump class (822 pull requests). vscode and webpack together contribute 64\% of the sample. Data: \texttt{data/frozen\_prs.csv}.}
+\label{fig:composition}
+\end{figure}
+
+\subsection{RQ1: bump type and CI failure}\label{sec:rq1}
+
+Table~\ref{tab:primary} and Figure~\ref{fig:rates} give the primary result. Failure rates are 26.7\% for major (20/75), 32.2\% for minor (67/208), and 27.4\% for patch (68/248) updates. The dose-response ordering required by the naive risk story does not hold: patch and major rates are nearly identical, and the minor rate is the highest of the three single-dependency classes.
+
+\begin{table}[t]
+\centering
+\caption{Primary-window results by bump class (2026-04-01 to 2026-11-30; CI observability 100\%). Data: \texttt{data/tables/by\_bump\_primary.csv}.}
+\label{tab:primary}
+\begin{tabular}{lrrrrrr}
+\toprule
+Bump & $n$ & CI failed & Failure rate [95\% CI] & Merged & Closed unmerged & Median h to merge \\
+\midrule
+major & 75 & 20 & 26.7\% [18.0, 37.6] & 56.0\% & 28.0\% & 16.0 \\
+minor & 208 & 67 & 32.2\% [26.2, 38.8] & 53.4\% & 41.3\% & 9.7 \\
+patch & 248 & 68 & 27.4\% [22.2, 33.3] & 61.3\% & 32.7\% & 12.1 \\
+grouped & 249 & 100 & 40.2\% [34.3, 46.4] & 60.6\% & 38.2\% & 2.9 \\
+unparsed & 42 & 21 & 50.0\% [35.5, 64.5] & 31.0\% & 59.5\% & 24.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/fig05.pdf}
+\caption{CI failure rates by bump class in the primary window, with Wilson 95\% intervals. The patch--minor--major ordering is not monotone: major and patch rates coincide. Data: \texttt{data/tables/by\_bump\_primary.csv}.}
+\label{fig:rates}
+\end{figure}
+
+The pooled major-versus-patch risk ratio is 0.97 (95\% CI [0.63, 1.49], Fisher exact $p\approx1.00$). All three preregistered gates fail (Figure~\ref{fig:forest}): the point estimate is far below 1.8, the interval lower bound (0.63) is below 1.2, and the holdout risk ratio is 0.99 (95\% CI [0.58, 1.67]; 13/50 vs 48/182), close to the development-set estimate of 0.92 ([0.45, 1.91]). The verdict is therefore \textsc{Not Supported}. The minor-versus-patch contrast is likewise small (RR 1.17, [0.89, 1.56], $p=0.30$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig06.pdf}
+\caption{Major-versus-patch CI-failure risk ratios: pooled, development and holdout repository sets, Cochran--Mantel--Haenszel common risk ratio, and the 0.x-adjusted variant. The dashed line marks the preregistered gate of 1.8; every interval lies entirely below it. Data: \texttt{data/results.json}.}
+\label{fig:forest}
+\end{figure}
+
+This negative result is informative rather than inconclusive. Group sizes (major $n=75\geq40$, patch $n=248\geq80$) keep the power exit from triggering. At the patch baseline failure rate of 27.4\%, the design detects a risk ratio of 1.65 at 80\% power, below the 1.8 gate; and the observed interval's upper bound of 1.49 excludes effects of 1.8 or larger (Figure~\ref{fig:power}). In other words, the data are incompatible with ``major bumps fail CI at least 1.8 times as often as patch bumps'' in this frame, while remaining compatible with small effects in either direction (the interval spans 0.63 to 1.49). We do not claim evidence of exact equivalence.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/fig16.pdf}
+\caption{Power and precision for the primary contrast (major $n=75$, patch $n=248$, patch baseline 27.4\%, two-sided $\alpha=0.05$). The detectable risk ratio at 80\% power is 1.65, below the 1.8 gate; the observed 95\% interval upper bound (1.49) also excludes 1.8. The negative result is therefore informative. Data: \texttt{data/results.json}.}
+\label{fig:power}
+\end{figure}
+
+Repository-level estimates (Figure~\ref{fig:perrepo}) are noisy, as expected from small cells, but show no consistent major-bump penalty: the CMH common risk ratio is 0.78. Ecosystem stratification (Figure~\ref{fig:ecosystems}) gives a GitHub Actions risk ratio of 1.01 ([0.65, 1.58]) and an npm risk ratio of 0.41 ([0.16, 1.05], $p=0.038$); the npm signal is driven by vscode, whose major bumps are predominantly GitHub Actions version upgrades with a low failure rate (3/27). Maven (major $n=3$) and pip (major $n=9$, no failures in either group) are too small for ecosystem-level claims and are reported as rates only. Monthly estimates (Figure~\ref{fig:monthly}) fluctuate widely (monthly major $n$ ranges from 4 to 20; monthly risk ratios from 0.25 to 3.15) and are consistent with noise around a null pooled effect; the grouped share of monthly volume grows over the window without changing the single-dependency contrast.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig07.pdf}
+\caption{Per-repository major-versus-patch risk ratios with cell counts. Intervals are wide where cells are small; no repository shows a significant major-bump penalty. Data: \texttt{data/tables/per\_repo.csv}.}
+\label{fig:perrepo}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig08.pdf}
+\caption{CI failure rates by ecosystem for patch and major bumps. Risk ratios are reported for npm and GitHub Actions; Maven and pip major cells are too small (rates only). The npm risk ratio below 1 is driven by vscode's GitHub-Actions major bumps. Data: \texttt{data/results.json}, \texttt{data/frozen\_prs.csv}.}
+\label{fig:ecosystems}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig09.pdf}
+\caption{Monthly composition (stacked bars, left axis) and overall CI failure rate (line, right axis) across the primary window. The grouped share grows over time; monthly single-dependency contrasts are noise-dominated at monthly major counts of 4--20. Data: \texttt{data/tables/monthly\_counts.csv}.}
+\label{fig:monthly}
+\end{figure}
+
+\subsection{RQ2: bump type, CI failure, and merge outcomes}\label{sec:rq2}
+
+In the primary window, merge rates differ modestly by bump class (major 56.0\%, minor 53.4\%, patch 61.3\%, grouped 60.6\%; Table~\ref{tab:primary}, Figure~\ref{fig:outcomes}), and median time to merge is longest for major updates (16.0\,h) and shortest for grouped updates (2.9\,h), consistent with batch processing of grouped pull requests (Figure~\ref{fig:timing}). The long window, which is unaffected by CI retention, shows a sharper maintainer gradient (Table~\ref{tab:long}): major updates merge at 41.6\% (184/442) against 74.6\% for patch updates (627/840), with closed-unmerged rates of 53.6\% versus 23.3\% and median merge times of 8.9\,h versus 3.7\,h. The gradient weakens in the 2026 primary window; we report the two windows separately rather than merging them into a single explanation, since period and composition effects cannot be separated with these data.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/fig10.pdf}
+\caption{Merge and closed-unmerged shares by bump class in the primary window. Unparsed pull requests (mostly multi-dependency titles without version pairs) merge least often. Data: \texttt{data/tables/by\_bump\_primary.csv}.}
+\label{fig:outcomes}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/fig11.pdf}
+\caption{Time to merge (log scale) for merged pull requests by bump class, primary window. Grouped updates merge fastest; major updates slowest. Data: \texttt{data/frozen\_prs.csv}.}
+\label{fig:timing}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Long-window outcomes by bump class (2024-01-01 to 2026-11-30; outcomes do not depend on CI retention). Data: \texttt{data/tables/by\_bump\_long.csv}.}
+\label{tab:long}
+\begin{tabular}{lrrrr}
+\toprule
+Bump & $n$ & Merged & Closed unmerged & Median h to merge \\
+\midrule
+major & 442 & 41.6\% & 53.6\% & 8.9 \\
+minor & 601 & 65.1\% & 33.1\% & 4.3 \\
+patch & 840 & 74.6\% & 23.3\% & 3.7 \\
+grouped & 808 & 41.7\% & 57.8\% & 8.3 \\
+unparsed & 89 & 41.6\% & 52.8\% & 30.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+CI failure itself strongly predicts outcome: pull requests whose final head fails CI merge at 19.9\% (55/276), against 75.8\% (414/546) for passing pull requests (Figure~\ref{fig:cioutcome}). The decoupling is the point: CI failure predicts merging, and (in the long window) bump type predicts merging, but bump type does not predict CI failure. Failed-yet-merged cases exist in every class (major 2/20, minor 9/67, patch 12/68, grouped 32/100); these plausibly include non-required check failures, administrator merges, and post-merge re-runs, and we treat them as mechanism discussion rather than evidence about bump risk.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/fig12.pdf}
+\caption{Outcome composition by CI result in the primary window. CI failure strongly predicts non-merge, even though bump type does not predict CI failure. Data: \texttt{data/tables/ci\_by\_outcome.csv}.}
+\label{fig:cioutcome}
+\end{figure}
+
+\subsection{RQ3: grouped updates and the 0.x adjustment}\label{sec:rq3}
+
+Grouped updates fail CI more often than patch updates in the pooled primary window (40.2\% vs 27.4\%; RR 1.46, [1.14, 1.89], $p=0.0032$). This pooled contrast does not survive stratification (Figure~\ref{fig:grouped}): grouped failure is 45.8\% (98/214) in development repositories, dominated by webpack, but only 5.7\% (2/35) in holdout repositories. The grouped contrast is therefore better read as a proxy for repository CI strictness and grouped-update composition than as an effect of grouping itself, and we make no causal claim for it. The 0.x adjustment (treating 0.x minor increments as major-equivalent) leaves RQ1 unchanged: RR 0.96 ([0.65, 1.42]).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig13.pdf}
+\caption{Grouped-update CI failure with repository stratification. The pooled grouped-versus-patch contrast (RR 1.46) is driven by development repositories, above all webpack (167 of 249 grouped pull requests); grouped updates in all other repositories fail at 8.5\% (7/82). Data: \texttt{data/frozen\_prs.csv}, \texttt{data/tables/dev\_holdout\_by\_bump.csv}.}
+\label{fig:grouped}
+\end{figure}
+
+\subsection{Sensitivity and transparency}\label{sec:sensitivity}
+
+Figure~\ref{fig:sensitivity} collects the sensitivity variants. Excluding webpack gives RR 1.08 ([0.69, 1.68]); the original April--June sub-window gives 1.14 ([0.57, 2.29]); the CMH common risk ratio is 0.78; CI-unobservability bounds degenerate to the point estimate because primary-window observability is complete ($u_{\text{major}}=u_{\text{patch}}=0$). No variant approaches the 1.8 gate.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig14.pdf}
+\caption{Sensitivity variants of the major-versus-patch risk ratio. All variants lie below the 1.8 gate; CI-unobservability bounds coincide with the point estimate because primary-window observability is 100\%. Data: \texttt{data/results.json}.}
+\label{fig:sensitivity}
+\end{figure}
+
+For transparency we report the pre-correction result. The initial title parser missed conventional-commit prefixes, selectively dropping single-dependency updates in prefix-using repositories (vscode, webpack, pytest). Under that parser the primary single-dependency set had 216 pull requests, major failure was 48.5\% (16/33), the risk ratio was 1.62 ([1.01, 2.59]), and the verdict was \textsc{Inconclusive} because major $n=33<40$. That result was an artefact of selective missingness, not evidence for H1; the preregistered audit clause required the parser correction and full re-run reported here. Both frozen datasets and result files are preserved in the replication package.
+
+\section{Discussion}\label{sec:discussion}
+
+The headline finding is a decoupling. Semantic-versioning bump type, as declared in update titles, does not predict whether the update's CI checks fail, at an effect size this study was powered to detect and at a threshold that would matter for triage. At the same time, CI failure strongly predicts merge outcome, and maintainer behaviour over the long window discriminates sharply by bump type. The CI signal and the maintainer signal therefore respond to different things: maintainers appear to price in expected breakage and review cost that the CI signal, as realised in these repositories, does not register by bump class.
+
+Two mechanisms can produce this pattern, and our data speak to both. First, declared bump type is a noisy proxy for actual incompatibility: the semver-adherence literature shows frequent disobedience in both directions \citep{Raemaekers2017,Ochoa2022,Zhang2022}, so any true breakage gradient is attenuated before it reaches CI. Second, CI failure is a noisy register of breakage. The most common failing checks in the primary window are lint (51 pull requests), platform validation builds (34 per platform), a dependencies check (33), and compile-and-hygiene checks (30) (Figure~\ref{fig:checks}); unit-test failures are comparatively rare. This composition aligns with evidence that many build failures are unrelated to the change under test \citep{Huang2026} and that failure meaning depends on test-suite structure \citep{Orellana2017}. A bump that breaks an API may still pass lint and compilation, while an unrelated flaky or infrastructure failure marks a harmless patch bump as failed. Both mechanisms dilute the bump-type contrast toward the null, and our conclusion is scoped accordingly: bump type does not predict the CI-failure signal as operated in these repositories; we do not claim that major bumps are no more likely to break downstream code in ways CI does not exercise.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig15.pdf}
+\caption{Most common failing checks in the primary window (top 15 named checks; a rollup-artefact category for failures beyond the first 100 contexts is excluded from the ranking). Build, lint, and hygiene checks dominate; unit-test failures are comparatively rare. Data: \texttt{data/tables/fail\_check\_names.csv}.}
+\label{fig:checks}
+\end{figure}
+
+For practice, the implication is narrow but actionable: bump type alone should not drive CI-risk triage for Dependabot updates in comparable settings. Auto-merging patch bumps on the assumption of CI safety, or escalating major bumps on the assumption of CI danger, is not supported by the observed failure rates, which are statistically indistinguishable. What does predict merge outcome is the CI result itself, which suggests triage effort is better spent on CI-signal quality (required-check selection, flaky-test control \citep{Li2025b}, unrelated-failure filtering) than on bump-class heuristics. The grouped-update result adds a caution: pooled grouped failure rates reflect repository mix, so grouped-update policies should be set per repository rather than from pooled statistics. Finally, the retention boundary (Figure~\ref{fig:retention}) is a methodological warning for repository mining: check-context data older than a platform-dependent horizon may be silently absent, and studies spanning that horizon without an observability audit risk confounding calendar time with outcome.
+
+Our result complements, rather than contradicts, the Dependabot literature. Alfadel et al.\ \citep{Alfadel2021} found weak association between breakage risk and merge time for security updates; Rebatchi et al.\ \citep{Rebatchi2024} and Mohayeji et al.\ \citep{Mohayeji2025} show high merge acceptance and effective vulnerability mitigation for security updates. We add the missing CI-outcome link for version updates in the grouped era and find the acceptance-side caution of maintainers (long-window merge gradient) is not mirrored by a CI-failure gradient. Where prior work measures what maintainers do, we measure what CI does, and the two disagree by bump class.
+
+\section{Threats to validity}\label{sec:threats}
+
+\textbf{Construct validity.} CI failure aggregates breakage with flaky tests, infrastructure faults, and lint drift, diluting any bump effect; the failing-check composition (Figure~\ref{fig:checks}) confirms build/lint dominance. Our claim is therefore about the operational CI signal, not about latent breakage. Bump type is taken from titles, which declare intent rather than verified compatibility; the parse audit (30/30) bounds classification error but cannot fix semantic disobedience in upstream versioning. Security and version updates cannot be separated from titles; the unparsed class (50.0\% failure, largely multi-dependency titles consistent with security batches) hints at a distinct risk structure that we do not model as a subgroup claim.
+
+\textbf{Internal validity.} Repository heterogeneity is the main confound: vscode alone is 38\% of the primary window and its major bumps are mostly GitHub Actions upgrades. We address this with holdout validation, CMH stratification, ecosystem stratification, and leave-one-out sensitivity; all agree in direction. Fourteen pull requests carry a pending rollup state and are labelled from completed contexts; even if all flipped, the gate outcomes would not change. The parser correction is the largest internal-validity event in the study; it was triggered by a preregistered audit, applied to the full corpus, and both versions are preserved.
+
+\textbf{External validity.} The frame is 15 high-activity repositories in four ecosystems, with no Go representation, and the primary window covers eight months of 2026 during grouped-update adoption. Conclusions are scoped to active open-source repositories that enable Dependabot and run CI. The long-window merge gradient and the primary-window CI null may both be period-sensitive; we report windows separately for this reason.
+
+\textbf{Conclusion validity.} The negative verdict rests on preregistered gates, adequate group sizes, and a power analysis showing the design could detect the gated effect (Figure~\ref{fig:power}). The interval [0.63, 1.49] remains compatible with small effects in either direction, and monthly and per-repository estimates are imprecise; we claim exclusion of effects at or above 1.8, not exact equivalence. Multiple secondary contrasts are reported without multiplicity control and are labelled exploratory.
+
+\section{Conclusion}\label{sec:conclusion}
+
+In 822 Dependabot pull requests with complete CI observability across 15 active repositories, semantic-versioning bump type did not predict CI failure: major and patch updates failed at nearly identical rates (26.7\% vs 27.4\%; RR 0.97, 95\% CI [0.63, 1.49]), the holdout repositories agreed (RR 0.99), and no dose-response ordering appeared. Because the study was powered to detect a risk ratio of 1.65 and the observed interval excludes the preregistered 1.8 threshold, this is an informative negative result: the data are incompatible with a large major-bump CI penalty in this frame, not merely silent about it. Maintainer merge behaviour and the CI signal are decoupled by bump class, and grouped-update failure is a repository-mix phenomenon rather than a grouping effect. Bump type alone is a poor triage signal for CI risk; the CI result itself, and the quality of the checks behind it, carry the predictive weight.
+
+\section*{Declarations}
+
+\textbf{Funding.} No funding was received for this study.
+
+\textbf{Competing interests.} The author declares no competing interests.
+
+\textbf{Data availability.} The frozen dataset, analysis scripts, and figure scripts are available in the replication package at \url{https://github.com/ToniAdreal/dependabot-bump-ci-replication}. The frozen dataset \texttt{frozen\_prs.csv} has SHA-256 \texttt{05afcccf19564083d6f3bcb7bc45e385c1be6cabb38e962d093893fab057a902}. GitHub data are public; pull-request states drift over time, and the frozen files record the state at collection.
+
+\textbf{AI use declaration.} AI-assisted tools were used for language editing and figure design. All numbers come from frozen experimental records.
+
+\textbf{Author contribution.} Jiaxi Zhao (ORCID 0000-0001-6513-7604) designed the study, collected and analysed the data, and wrote the manuscript.
+
+\input{references.tex}
+\end{document}
